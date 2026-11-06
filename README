@@ -1,0 +1,80 @@
+# Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)
+
+Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
+
+## Source
+
+- Repository: zenodo (zenodo:23689767)
+- Dataset DOI: https://doi.org/10.5281/zenodo.23689767
+- URL: https://zenodo.org/records/23689767
+- Creators (repository metadata): Yorgancıgil, Emre
+- Publication year: 2026
+- Licence stated by the source: CC-BY-4.0
+- Associated paper: doi:10.3390/brainsci16090927 (Machine Learning Classification of Migraine Using fNIRS During a Postural Task) [dataset config (reviewed)]
+
+## Contents of this copy
+
+- Recordings converted: 94 of 94 selected (table files in the release); subjects: 94; total duration: 9.289 h.
+- fNIRS recording files found by the census, by format: {'table': 2}. Only the table files were converted.
+- Other files in the release, not converted (file type: count, from the census inventory): {'xlsx': 1, '': 1, 'm': 1}. They stay available from the source repository.
+- Converted: HBO_raw and HB_raw (HbO / HbR concentration changes from the modified Beer-Lambert law, Homer2, at the acquisition rate) with t and STIM. Not converted: the derived copies in the same structs (HBOw/HBw wavelet-denoised, HBOx/HBx, HBOxd/HBxd decimated to fsd = 1.953 Hz, HBOf/HBf filtered, td), BAD (30 x 2 channel flags), indf/inds/DUR (decimated event indices), All results.xlsx (analysis results) and FullHemodynamicAnalysesScript.m (analysis code).
+- Tasks (BIDS task labels): headdown.
+- Device (census): NIRx NIRSport.
+- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWHBO': 2820, 'NIRSCWHBR': 2820}. channels.tsv units are n/a unless the SNIRF file states a dataUnit or the Data provenance section below gives the unit.
+
+## Participants
+
+- participants.tsv lists the 94 converted subjects. Columns group come from the source participants.tsv or the recording file headers (94 subjects).
+- Paper (Brain Sci 2026;16:927, Section 2.1): 52 healthy controls (45 female, 7 male, 31.5 +- 13.3 years) and 50 interictal migraine patients (45 female, 5 male, 34.6 +- 11.5 years); no per-participant table is released. group: HC = Rawdata_HC.mat, MP = Rawdata_MP.mat
+
+## Conversion
+
+- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.
+- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
+- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
+- 94 of 94 converted files open with mne.io.read_raw_snirf (MNE-Python).
+- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
+- Notes from the readers: probe wavelengths [760.0, 850.0] nm (hemoglobin-only source file) from stated by the associated paper (https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2)); signal arrays without a probe layout: source/detector indices are the channel numbers; time from DATA[{s}].t.
+
+## Data provenance
+
+Acquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).
+
+| Fact | Value | Source | Quote | Confidence |
+|---|---|---|---|---|
+| Wavelengths (nm) | 760.0, 850.0 | https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2) | The fNIRS probe was equipped with eight light-emitting sources (760 and 850 nm) and eight detectors. | paper |
+| Sampling frequency (Hz) | 7.8125 | Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)) | fs 7.8125; t diff 0.12805 | stated |
+| Device | NIRx NIRSport | https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2) | Cortical hemodynamic activity was recorded with an fNIRS neuroimaging device (NIRSport, NIRx Medical Technologies, Berlin, Germany). A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions. | paper |
+| Channel kinds | HbO (DATA(k).HBO_raw) and HbR (DATA(k).HB_raw) concentration changes, 30 chan... | FullHemodynamicAnalysesScript.m header and segmentation block; Rawdata_*.mat field names | Chromophores Hb (HB), HbO (HBO) and HbT (HBT) ... Control(s).HBTxd=Control(s).HBOxd+Control(s).HBxd; | stated |
+| Hemoglobin unit | mM | R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b) | HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant) | derived-from-data |
+| Channel layout | one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.... | R6/logs/g3c-e-insp1-b.log (goal300/convert/insp/e/insp1.py b) | DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR') | stated |
+
+- Flag: Hemoglobin unit not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
+- Wavelengths (nm): the files hold HbO/HbR only; the wavelengths fill the SNIRF probe. The paper is the same group's study of the same head-down-to-knees protocol (52 HC as here); the Zenodo record does not name a paper
+- Sampling frequency (Hz): paper: 'Raw optical signals were acquired at a sampling rate of 7.81 Hz'. The time vector is written from DATA(k).t, whose steps are 0.128046 s (7.8097 Hz), so the BIDS SamplingFrequency computed from it is 7.8097, 0.04 % below the nominal DATA(k).fs
+- Channel kinds: paper Section 2.3: 'The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer-Lambert law [30], as already implemented in Homer2 scripts'
+
+## Known issues
+
+- The release holds MBLL concentration changes (HBO_raw / HB_raw), not raw intensities; Hb unit derived from the data (mM).
+
+## Optode positions
+
+- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.
+
+## Events
+
+- 564 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
+- Events from DATA(k).STIM (samples x 2, 0/1 at the 7.8125 Hz signal rate): one event per run of 1s, onset = first sample, duration = run length (157 samples = 20.1 s in every recording, the 20 s head-down hold stated by the paper and DUR = 20 in the file). Column 1 = fast head-down (onsets within 3 samples of DATA(k).indf x 4, the decimated fast-tilt indices the analysis script uses as 'fast'), column 2 = slow head-down (within 3 samples of inds x 4); three of each per participant in all 94 recordings (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)). Paper: 'fast head down with fast return to upright, and slow head down with slow return to upright. A 30 s rest period was applied after each fast and slow session ... repeated three times in random order'.
+
+## Known gaps
+
+- The Zenodo record names no paper (no related identifiers) and its title differs from the paper's; the paper Brain Sci 2026;16:927 (same first author, same NIRSport head-down-to-knees protocol, 52 healthy controls as here) was linked by the conversion lane, and the wavelengths and device come from it.
+- No raw light intensities or optical densities are released: the signals are HbO/HbR concentration changes computed by the authors (Homer2 modified Beer-Lambert law, paper Section 2.3); wavelengths 760/850 nm from the paper fill the probe.
+- No source/detector pairs or optode positions are released: source and detector indices are the release's channel numbers 1-30. Channels 3, 7, 10, 15, 20, 23, 27 and 30 are the short-separation channels (analysis script variable short), the other 22 are 3 cm long channels (paper).
+- The release gives no Hb unit for HBO_raw / HB_raw: mM is derived from the value range (facts hb_unit); the paper reports results in umol/L.
+- BAD (30 x 2 per participant, 0/1 flags, non-zero in 30 of 52 HC and 28 of 42 MP files) is not documented in the release and not converted; the paper replaces NaN channels by the mean of valid channels after preprocessing, the released *_raw arrays hold no NaN.
+- The release holds 42 migraine-patient recordings; the paper reports 50 migraine patients. The release does not say whether its recordings are a subset of the paper's cohort (the analysis script also loads a third input, EkMigrenTilt.mat, that is not in this release).
+- Participant labels are the release's codes DATA(k).name without the trailing underscore; group (HC / MP) from the file name.
+- Time vector: DATA(k).t is written as released (steps 0.128046 s, 7.8097 Hz); DATA(k).fs states 7.8125 Hz, so the sidecar SamplingFrequency (7.8097, from t) is 0.04 % below the nominal rate.
+

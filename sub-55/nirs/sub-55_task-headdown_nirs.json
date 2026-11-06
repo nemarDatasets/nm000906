@@ -1,0 +1,56 @@
+{
+  "TaskName": "headdown",
+  "SamplingFrequency": 7.80971,
+  "NIRSChannelCount": 60,
+  "NIRSSourceOptodeCount": 30,
+  "NIRSDetectorOptodeCount": 30,
+  "RecordingDuration": 358.272,
+  "RecordingType": "continuous",
+  "Manufacturer": "NIRx",
+  "ManufacturersModelName": "NIRSport",
+  "FactsProvenance": {
+    "wavelengths": {
+      "Value": [
+        760.0,
+        850.0
+      ],
+      "Confidence": "paper",
+      "Source": "https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2)",
+      "Quote": "The fNIRS probe was equipped with eight light-emitting sources (760 and 850 nm) and eight detectors.",
+      "Note": "the files hold HbO/HbR only; the wavelengths fill the SNIRF probe. The paper is the same group's study of the same head-down-to-knees protocol (52 HC as here); the Zenodo record does not name a paper"
+    },
+    "sampling_frequency": {
+      "Value": 7.8125,
+      "Confidence": "stated",
+      "Source": "Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b))",
+      "Quote": "fs 7.8125; t diff 0.12805",
+      "Note": "paper: 'Raw optical signals were acquired at a sampling rate of 7.81 Hz'. The time vector is written from DATA(k).t, whose steps are 0.128046 s (7.8097 Hz), so the BIDS SamplingFrequency computed from it is 7.8097, 0.04 % below the nominal DATA(k).fs"
+    },
+    "device": {
+      "Value": "NIRx NIRSport",
+      "Confidence": "paper",
+      "Source": "https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2)",
+      "Quote": "Cortical hemodynamic activity was recorded with an fNIRS neuroimaging device (NIRSport, NIRx Medical Technologies, Berlin, Germany). A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions."
+    },
+    "channel_kinds": {
+      "Value": "HbO (DATA(k).HBO_raw) and HbR (DATA(k).HB_raw) concentration changes, 30 channels each",
+      "Confidence": "stated",
+      "Source": "FullHemodynamicAnalysesScript.m header and segmentation block; Rawdata_*.mat field names",
+      "Quote": "Chromophores Hb (HB), HbO (HBO) and HbT (HBT) ... Control(s).HBTxd=Control(s).HBOxd+Control(s).HBxd;",
+      "Note": "paper Section 2.3: 'The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer-Lambert law [30], as already implemented in Homer2 scripts'"
+    },
+    "hb_unit": {
+      "Value": "mM",
+      "Confidence": "derived-from-data",
+      "Source": "R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)",
+      "Quote": "HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant)",
+      "Note": "Not stated in the release. Read as mM the median channel SD is 0.7 umol/L (p5-p95 0.3-2.0 umol/L), the usual size of prefrontal HbO changes; as mol/L it would be 0.7 mmol/L and as umol/L 0.0007 umol/L, both physiologically impossible. The paper reports HbO/Hb/HbT in umol/L (abbreviations), consistent with mM storage x 1000"
+    },
+    "layout": {
+      "Value": "one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.mat 1x42); element k = one participant: name, HBO_raw / HB_raw (time x 30), t (s), fs, STIM (time x 2 boxcar: fast, slow), plus derived arrays",
+      "Confidence": "stated",
+      "Source": "R6/logs/g3c-e-insp1-b.log (goal300/convert/insp/e/insp1.py b)",
+      "Quote": "DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR')"
+    }
+  }
+}
