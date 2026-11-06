@@ -1,0 +1,18 @@
+{
+ "id": "zenodo_23689767",
+ "cid": "zenodo:23689767",
+ "decision": "convert",
+ "reason": "goal300 new",
+ "family": "mat",
+ "fam_order": "1",
+ "hours": "",
+ "participants": "94",
+ "format": "mat",
+ "device": "NIRx NIRSport",
+ "licence": "cc-by-4.0",
+ "size_gb": "",
+ "n_files": "",
+ "bids_compliant": "no",
+ "local_path": "/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/raw/zenodo_23689767",
+ "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls"
+}

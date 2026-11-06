@@ -78,3 +78,9 @@ Acquisition facts that the recording files do not state, with where each value c
 - Participant labels are the release's codes DATA(k).name without the trailing underscore; group (HC / MP) from the file name.
 - Time vector: DATA(k).t is written as released (steps 0.128046 s, 7.8097 Hz); DATA(k).fs states 7.8125 Hz, so the sidecar SamplingFrequency (7.8097, from t) is 0.04 % below the nominal rate.
 
+## Source data, code and quality checks (version 1.0.1)
+
+- sourcedata/zenodo_23689767/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
+- code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
