@@ -57,6 +57,10 @@ Acquisition facts that the recording files do not state, with where each value c
 ## Known issues
 
 - The release holds MBLL concentration changes (HBO_raw / HB_raw), not raw intensities; Hb unit derived from the data (mM).
+- Paper/report check, placement.n_sources: the paper states 8 (doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12); the deposited data show 30. The data were kept as released (raw data are the reference).
+- Paper/report check, placement.n_detectors: the paper states 8 (doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12); the deposited data show 30. The data were kept as released (raw data are the reference).
+- Paper/report check, placement.n_channels: the paper states 22 (doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12); the deposited data show 30 (match note: 22 long + 8 short = 30 channels). The data were kept as released (raw data are the reference).
+- Paper/report check, participants.n: the paper states 102 (doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.1. Participants, paragraph 8); the deposited data show 94 (match note: 52 healthy controls + 50 interictal migraine patients). The data were kept as released (raw data are the reference).
 
 ## Optode positions
 
@@ -84,3 +88,15 @@ Acquisition facts that the recording files do not state, with where each value c
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
+
+## Paper and verification
+
+- Paper: Emre Yorgancıgil (first author) (2026). Machine Learning Classification of Migraine Using fNIRS During a Postural Task. Brain Sciences. https://doi.org/10.3390/brainsci16090927
+- Association with this dataset: confirmed (data statement: Zenodo record of the same group's head-down-to-knees prefrontal fNIRS data (migraine vs controls) / deposit ReferencesAndLinks doi:10.5281/zenod [...]; N: 52 healthy controls + 50 migraine patients / deposit 94 sub-* folders (HC 52, MP 42); task: fast and slow head-down-to-knees manoeuvre / deposit TaskName headdown; device: NIRSport, 8 sources + 8 detectors, 760/850 nm, 7.81 Hz, 22 long + 8 short channels / deposit NIRx NIRSport, ~7.81 Hz, 30 pairs; authors: Yorgancıgil E. et al. (Brain Sciences 2026) / deposit Authors: Yorgancıgil, Emre).
+- Checked against this deposit at commit c7ee68ac8cb9 (facts-lane match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
+- Copy in this deposit: sourcedata/paper/10.3390_brainsci16090927.pdf, sourcedata/paper/10.3390_brainsci16090927.txt (CC-BY; see sourcedata/paper/LICENSE.txt).
+- Agrees (3): device.make (NIRx); device.model (NIRSport); device.sampling_rate_hz (7.81).
+- Filled in from the paper (1): NIRSPlacementScheme = montage relative to the 10-5 system, over prefrontal cortex, premotor cortex (see README) in *_nirs.json (94 files) (doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.3. Data Preprocessing and Feature Extraction, paragraph 13; note: used for registration of the sensitivity profile; rule: descriptive).
+- Stated by the paper, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (10): device.wavelengths_nm (760, 850); placement.sd_distance_mm (30); placement.regions (prefrontal cortex, premotor cortex); placement.holder (forehead probe); device.short_separation (yes); device.n_short (8); participants.age_mean (healthy_controls: 31.5; migraine_patients: 34.6); participants.age_sd (healthy_controls: 13.3; migraine_patients: 11.5); participants.age_unit (years); participants.population (patients: migraine (interictal), adults (healthy controls)).
+- Disagrees (4): placement.n_sources: deposit 30, paper 8; placement.n_detectors: deposit 30, paper 8; placement.n_channels: deposit 30, paper 22; participants.n: deposit 94, paper 102. The data were kept; see Known issues.
+- Ethics: stated in the paper (doi:10.3390/brainsci16090927, back > Institutional Review Board Statement, paragraph 44); the quote is withheld by the privacy screen.

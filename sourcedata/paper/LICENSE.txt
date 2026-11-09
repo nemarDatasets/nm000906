@@ -1,0 +1,9 @@
+Paper: Machine Learning Classification of Migraine Using fNIRS During a Postural Task
+DOI: https://doi.org/10.3390/brainsci16090927
+Journal / year: Brain Sciences 2026
+File: 10.3390_brainsci16090927.pdf (sha256 ab0c619179e3a4c0140f5dbdbe5a4a8ba8681e4fa823ec608bde839f00ff7b96, 2343895 bytes), included unchanged.
+PDF downloaded from: https://pmc-oa-opendata.s3.amazonaws.com/PMC13604787.1/PMC13604787.1.pdf (publishedVersion (PMC)).
+PDF licence: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed. Source of the licence statement: NCBI PMC Article Datasets on AWS, metadata s3://pmc-oa-opendata/PMC13604787.1/PMC13604787.1.json field "license_code" = 'CC BY' (is_pmc_openaccess true).
+File: 10.3390_brainsci16090927.txt: plain text of the copy at https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13604787 (publishedVersion (PMC)); spans flagged by the privacy screen replaced by "[screened]".
+Text licence: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed. Source of the licence statement: text/nm000906.meta.json (licence_of_this_copy); text record text/nm000906.txt; retrieved 2026-11-08T15:33:09Z.
+Please cite the paper; the licence terms above apply to these files.

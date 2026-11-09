@@ -42,6 +42,147 @@
       "confidence": "stated",
       "source": "R6/logs/g3c-e-insp1-b.log (goal300/convert/insp/e/insp1.py b)",
       "quote": "DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR')"
+    },
+    "device.make": {
+      "value": "NIRx",
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "Cortical hemodynamic activity was recorded with an fNIRS neuroimaging device (NIRSport, NIRx Medical Technologies, Berlin, Germany).",
+      "note": "paper/report match verdict agree: the deposited data agree"
+    },
+    "device.model": {
+      "value": "NIRSport",
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "Cortical hemodynamic activity was recorded with an fNIRS neuroimaging device (NIRSport, NIRx Medical Technologies, Berlin, Germany).",
+      "note": "paper/report match verdict agree: the deposited data agree"
+    },
+    "device.wavelengths_nm": {
+      "value": [
+        760,
+        850
+      ],
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "The fNIRS probe was equipped with eight light-emitting sources (760 and 850 nm) and eight detectors.",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "device.sampling_rate_hz": {
+      "value": 7.81,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "Raw optical signals were acquired at a sampling rate of 7.81 Hz.",
+      "note": "paper/report match verdict agree: the deposited data agree"
+    },
+    "placement.n_sources": {
+      "value": 8,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "The fNIRS probe was equipped with eight light-emitting sources (760 and 850 nm) and eight detectors.",
+      "note": "paper/report match verdict disagree: the deposited data show 30; the data were kept"
+    },
+    "placement.n_detectors": {
+      "value": 8,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "The fNIRS probe was equipped with eight light-emitting sources (760 and 850 nm) and eight detectors.",
+      "note": "paper/report match verdict disagree: the deposited data show 30; the data were kept"
+    },
+    "placement.n_channels": {
+      "value": 22,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions.",
+      "note": "paper/report match verdict disagree: the deposited data show 30; the data were kept (22 long + 8 short = 30 channels)"
+    },
+    "placement.sd_distance_mm": {
+      "value": 30,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "Source–detector pairs separated by 3 cm were defined as channels.",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "placement.regions": {
+      "value": [
+        "prefrontal cortex",
+        "premotor cortex"
+      ],
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions.",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "placement.holder": {
+      "value": "forehead probe",
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.3. Data Preprocessing and Feature Extraction, paragraph 13 (paper/report match 2026-11-08)",
+      "quote": "The specific Brodmann areas covered by each channel of the currently used forehead probe were reported in an earlier study",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "placement.system": {
+      "value": "10-5",
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.3. Data Preprocessing and Feature Extraction, paragraph 13 (paper/report match 2026-11-08)",
+      "quote": "The optical sensitivity profile of each channel was first registered to a standard brain template using the 10/5 global EEG electrode system.",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit (used for registration of the sensitivity profile)"
+    },
+    "device.short_separation": {
+      "value": "yes",
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions.",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "device.n_short": {
+      "value": 8,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.2. Experimental Protocol and fNIRS Data Acquisition, paragraph 12 (paper/report match 2026-11-08)",
+      "quote": "A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions.",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "participants.n": {
+      "value": 102,
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.1. Participants, paragraph 8 (paper/report match 2026-11-08)",
+      "quote": "Fifty-two healthy control (HC) subjects (45 females and 7 males, mean age: 31.5 ± 13.3 years (SD)) and fifty migraine patients (MP, 45 females and 5 males, mean age: 34.6 ± 11.5 years (SD)) were enrolled in our study.",
+      "note": "paper/report match verdict disagree: the deposited data show 94; the data were kept (52 healthy controls + 50 interictal migraine patients)"
+    },
+    "participants.age_mean": {
+      "value": {
+        "healthy_controls": 31.5,
+        "migraine_patients": 34.6
+      },
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.1. Participants, paragraph 8 (paper/report match 2026-11-08)",
+      "quote": "Fifty-two healthy control (HC) subjects (45 females and 7 males, mean age: 31.5 ± 13.3 years (SD)) and fifty migraine patients (MP, 45 females and 5 males, mean age: 34.6 ± 11.5 years (SD))",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "participants.age_sd": {
+      "value": {
+        "healthy_controls": 13.3,
+        "migraine_patients": 11.5
+      },
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.1. Participants, paragraph 8 (paper/report match 2026-11-08)",
+      "quote": "Fifty-two healthy control (HC) subjects (45 females and 7 males, mean age: 31.5 ± 13.3 years (SD)) and fifty migraine patients (MP, 45 females and 5 males, mean age: 34.6 ± 11.5 years (SD))",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "participants.age_unit": {
+      "value": "years",
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.1. Participants, paragraph 8 (paper/report match 2026-11-08)",
+      "quote": "mean age: 31.5 ± 13.3 years (SD)",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
+    },
+    "participants.population": {
+      "value": [
+        "patients: migraine (interictal)",
+        "adults (healthy controls)"
+      ],
+      "confidence": "paper",
+      "source": "paper doi:10.3390/brainsci16090927, abstract, paragraph 0 (paper/report match 2026-11-08)",
+      "quote": "Prefrontal fNIRS, including short separation channels, was recorded during the maneuver in 50 interictal migraine patients and 52 controls",
+      "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
     }
   },
   "confidence_classes": {

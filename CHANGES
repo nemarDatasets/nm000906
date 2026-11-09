@@ -1,3 +1,10 @@
+1.0.2
+  - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit c7ee68ac8cb9; MATCH.md: fact by fact, deposit value, paper value, verdict, quote, source/page) and the README section "Paper and verification".
+  - sourcedata/paper/ added: 10.3390_brainsci16090927.pdf, 10.3390_brainsci16090927.txt, LICENSE.txt (CC-BY).
+  - *_nirs.json: NIRSPlacementScheme added to 94 sidecar files (descriptive fields stated by the paper); no value from the data changed.
+  - README Known issues: 4 disagreement(s) between the paper and the data recorded; the data were kept.
+  - code/facts.json: facts from the paper/report appended with their provenance.
+
 1.0.1
   - sourcedata/ added: the original release files exactly as downloaded (6 files, 423,619,610 bytes; 0 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
   - code/ added: converter snapshot 6cfe19c71b, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.

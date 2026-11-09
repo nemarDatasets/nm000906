@@ -52,5 +52,6 @@
       "Source": "R6/logs/g3c-e-insp1-b.log (goal300/convert/insp/e/insp1.py b)",
       "Quote": "DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR')"
     }
-  }
+  },
+  "NIRSPlacementScheme": "montage relative to the 10-5 system, over prefrontal cortex, premotor cortex (see README)"
 }
