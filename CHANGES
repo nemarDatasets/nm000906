@@ -1,3 +1,6 @@
+1.0.5
+  - EthicsApprovals added: approving committee and approval number as printed in the associated paper (doi:10.3390/brainsci16090927)
+
 1.0.4
   - Name changed to "Prefrontal fNIRS during head-down-to-knees manoeuvres in migraine patients and controls (Yorgancıgil et al. 2026)" (was "Prefrontal fNIRS during head-down-to-knees manoeuvres in migraine patients and controls (Yorgancıgil 2026)")
   - GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve

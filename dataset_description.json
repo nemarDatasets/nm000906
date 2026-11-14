@@ -25,5 +25,8 @@
       "URL": "https://zenodo.org/records/23689767"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/brainsci16090927)."
+  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/brainsci16090927).",
+  "EthicsApprovals": [
+    "Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye"
+  ]
 }
