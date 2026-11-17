@@ -35,7 +35,6 @@ Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 94 of 94 converted files open with mne.io.read_raw_snirf (MNE-Python).
-- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
 - Notes from the readers: probe wavelengths [760.0, 850.0] nm (hemoglobin-only source file) from stated by the associated paper (https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2)); signal arrays without a probe layout: source/detector indices are the channel numbers; time from DATA[{s}].t.
 
 ## Data provenance
