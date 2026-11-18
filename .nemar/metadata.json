@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Prefrontal fNIRS during head-down-to-knees manoeuvres in migraine patients and controls (Yorgancıgil et al. 2026)",
-  "description": "Prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, healthy controls and interictal migraine patients, acquired during a seated head-down-to-knees maneuver. The BIDS-NIRS copy provides HbO and HbR concentration changes (modified Beer-Lambert law, Homer2) recorded with a NIRx NIRSport device. The data support classification of migraine patients versus healthy controls based on prefrontal deoxyhemoglobin responses.",
-  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport system (760 and 850 nm) using a probe with 22 long and 8 short separation channels over prefrontal and premotor cortex. Raw optical signals were sampled at about 7.81 Hz and converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2. Participants performed a seated head-down-to-knees maneuver.",
+  "description": "Prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, interictal migraine patients and healthy controls, during a seated head-down-to-knees manoeuvre. The release holds HbO and HbR concentration changes, computed with the modified Beer-Lambert law in Homer2, over 30 channels (22 long and 8 short separation) covering prefrontal and premotor cortex. It supports analysis of deoxyhemoglobin responses that separate migraine patients from controls, including machine-learning classification. The data are a BIDS-NIRS (SNIRF) conversion of a public Zenodo release.",
+  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport continuous-wave fNIRS device (760 and 850 nm) at about 7.81 Hz, using a probe of 22 long and 8 short separation channels over the prefrontal and premotor cortex. Optical signals were converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -23,7 +23,14 @@
       "term": "fNIRS"
     },
     {
-      "term": "migraine"
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "prefrontal cortex"
@@ -82,5 +89,5 @@
     ".txt",
     ".xlsx"
   ],
-  "source_hash": "30e98be3347e7fd67330967a86727535de4e8c8211735f1fb6b938effc5bc033"
+  "source_hash": "297e82924f1d192c7d199f4b2b9b8c449e7700c99d7401de235d1a12b2eabf8f"
 }
