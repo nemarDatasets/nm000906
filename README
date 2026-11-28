@@ -3,7 +3,9 @@
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3390%2Fbrainsci16090927-blue)](https://doi.org/10.3390/brainsci16090927)
 
 NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
-
+## Dataset type: derivative
+- dataset_description.json says DatasetType "derivative" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.
+- The associated paper (text copy in sourcedata/paper/10.3390_brainsci16090927.txt) says: "The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts." Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables.
 ## Source
 
 - Repository: zenodo (zenodo:23689767)
