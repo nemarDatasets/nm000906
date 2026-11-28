@@ -2,10 +2,10 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)",
-  "description": "This dataset contains prefrontal functional near-infrared spectroscopy (fNIRS) recordings from interictal migraine patients and healthy controls performing a seated head-down-to-knees maneuver. It provides HbO and HbR concentration changes from 94 participants, recorded with a NIRx NIRSport device and converted to BIDS-NIRS (SNIRF). The data support analyses of prefrontal deoxyhemoglobin responses as a marker separating migraine patients from controls.",
-  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport (760 and 850 nm) using a probe with 22 long and 8 short separation channels over the prefrontal and premotor cortex, sampled at about 7.81 Hz. Optical signals were converted to HbO and HbR concentration changes using the modified Beer-Lambert law in Homer2, during a head-down-to-knees postural task.",
+  "description": "This dataset contains prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, healthy controls and interictal migraine patients, during a seated head-down-to-knees postural maneuver. It provides oxygenated and deoxygenated hemoglobin concentration changes (modified Beer-Lambert law, Homer2) converted to BIDS-NIRS (SNIRF). The data support classification of migraine patients versus healthy controls using prefrontal deoxyhemoglobin measures.",
+  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport device (760 and 850 nm, 8 sources, 8 detectors, 22 long and 8 short separation channels) over prefrontal and premotor cortex at about 7.81 Hz during a head-down-to-knees maneuver. Optical density was converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2.",
   "license": "CC-BY-4.0",
-  "dataset_type": "raw",
+  "dataset_type": "derivative",
   "authors": {
     "Yorgancıgil, Emre": {
       "orcid": "0000-0003-1546-9816",
@@ -23,9 +23,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Migraine Disorders",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
+      "term": "migraine"
     },
     {
       "term": "prefrontal cortex"
@@ -34,12 +32,10 @@
       "term": "deoxyhemoglobin"
     },
     {
-      "term": "head-down-to-knees maneuver"
+      "term": "postural task"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "machine learning"
     }
   ],
   "related_identifiers": [
@@ -51,7 +47,7 @@
     {
       "identifier": "10.3390/brainsci16090927",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm000906",
@@ -87,5 +83,5 @@
     ".xlsx",
     ".yml"
   ],
-  "source_hash": "895dbb27908488cac8c70502dc43d085bcf5f42831002664cf6c96cde950c246"
+  "source_hash": "5b3d39091621a9653e072fa444cd35e2a7b50ac23ad5400e27825d508b7f161f"
 }
