@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)",
-  "description": "Functional near-infrared spectroscopy (fNIRS) recordings of prefrontal hemodynamics from 94 participants, healthy controls and interictal migraine patients, during a seated head-down-to-knees postural maneuver. The release contains oxygenated and deoxygenated haemoglobin concentration changes from the modified Beer-Lambert law, converted to BIDS-NIRS (SNIRF). The data support classification of migraine patients versus controls using prefrontal deoxyhemoglobin measures.",
-  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport fNIRS device using 8 sources and 8 detectors at 760 and 850 nm, covering prefrontal and premotor cortex with 22 long and 8 short separation channels. The sampling rate was about 7.81 Hz. Optical density was converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2.",
+  "description": "This dataset provides prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, healthy controls and interictal migraine patients, during a seated head-down-to-knees maneuver. It contains oxygenated and deoxygenated hemoglobin concentration changes, derived with the modified Beer-Lambert law, converted to BIDS-NIRS (SNIRF). The data support analyses that separate migraine patients from healthy controls using a single prefrontal deoxyhemoglobin measure.",
+  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport fNIRS device (760 and 850 nm, 8 sources, 8 detectors; 22 long and 8 short separation channels) over the prefrontal and premotor cortex at about 7.81 Hz during a head-down-to-knees postural task. Optical density was converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -37,7 +37,7 @@
       "term": "head-down-to-knees maneuver"
     },
     {
-      "term": "machine learning classification"
+      "term": "classification"
     }
   ],
   "related_identifiers": [
@@ -68,7 +68,7 @@
     "nirs"
   ],
   "sizes": [
-    "547 MB (101 files)"
+    "688 MB (195 files)"
   ],
   "formats": [
     ".json",
@@ -85,5 +85,5 @@
     ".xlsx",
     ".yml"
   ],
-  "source_hash": "a6176eaf41f6be4e83aefbec4849e03f9e4677ad97bcca4a2fa42f8ea2d7ea4e"
+  "source_hash": "732d304938690b0d6307648520ec7af36736167d55aa8b8bbae7d4839d0c89ba"
 }
