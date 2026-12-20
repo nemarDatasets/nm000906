@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fnirs_deposit.sh = copy of ieeg-nemar-20261005/harness/dep1103finish_new.sh for lane fnirs-bids-1104 (Bruno 4 Nov 21:33 UTC:
+# fnirs_deposit.sh = copy of ieeg-nemar-20261005/harness/dep1103finish_new.sh for lane fnirs-bids-1104 (converter 4 Nov 21:33 UTC:
 # convert all fNIRS datasets, one code_review_expert per dataset, upload to NEMAR PRIVATE). Changes: work dir R6/work/<ID>
 # (WID passed to the shared upload wrapper as ../../fnirs-bids-20261104/work/<ID>), no conversion step (the tree was converted,
 # gated and reviewed before; requires R6/work/<ID>/REVIEW_PASS and conv/gate_report.json verdict GATE_OK), gate adds the fNIRS

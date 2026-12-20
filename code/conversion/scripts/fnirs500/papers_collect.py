@@ -1,4 +1,4 @@
-"""fNIRS dataset -> paper linking, collection routes (Voyager Job; stdlib only; polite per-host pacing via common.http).
+"""fNIRS dataset -> paper linking, collection routes (batch job; stdlib only; polite per-host pacing via common.http).
 
     python3 papers_collect.py repo      -> R5/papers/r1_repo.jsonl      (route 1: repository metadata + files on disk)
     python3 papers_collect.py reverse   -> R5/papers/r2_reverse.jsonl   (route 2: Europe PMC full text / Crossref

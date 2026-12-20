@@ -1,4 +1,4 @@
-"""fNIRS dataset -> paper linking: resolve, score, pick, fill from OA full text (Voyager Job; stdlib + common.http).
+"""fNIRS dataset -> paper linking: resolve, score, pick, fill from OA full text (batch job; stdlib + common.http).
 
     python3 papers_link.py link     -> R5/papers/{papers.resolved.jsonl, links.scored.jsonl}
     python3 papers_link.py fill     -> R5/papers/{fulltext/<pmcid|key>.json, fill.jsonl}

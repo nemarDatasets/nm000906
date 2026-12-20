@@ -1,7 +1,7 @@
 # Plain text of the paper: Emre Yorgancıgil (first author) (2026). Machine Learning Classification of Migraine Using fNIRS During a Postural Task. Brain Sciences. https://doi.org/10.3390/brainsci16090927
 # Source of this copy: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13604787 (publishedVersion (PMC)), retrieved 2026-11-08T15:33:09Z; source sha256 205b35f0dfbf2e99771738de314d67220c592c37fa0f15836f78cbbde0821dbd.
 # Licence of this copy: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
-# Converted to plain text by the facts lane (JATS (lxml)). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
+# Converted to plain text by the metadata-verification (JATS (lxml)). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
 
 ## abstract
 
