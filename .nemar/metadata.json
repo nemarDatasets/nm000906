@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)",
-  "description": "This dataset contains prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, healthy controls and interictal migraine patients, acquired during a seated head-down-to-knees postural maneuver. It provides oxygenated and deoxygenated haemoglobin concentration changes (modified Beer-Lambert law, Homer2) converted to BIDS-NIRS/SNIRF. The associated paper (Brain Sci 2026;16:927) describes 102 participants (52 healthy controls, 50 interictal migraine patients), whereas the public release converted here contains 94 recordings; no per-participant table is released. The data support classification of migraine patients versus healthy controls using a single prefrontal deoxyhemoglobin measure.",
-  "methods_description": "Cortical hemodynamic activity was recorded with a NIRx NIRSport fNIRS device (760 and 850 nm, eight sources and eight detectors; 22 long and 8 short separation channels) over prefrontal and premotor cortex at about 7.81 Hz. Optical density was converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2.",
+  "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
+  "description": "This dataset provides prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, healthy controls and interictal migraine patients, during a seated head-down-to-knees manoeuvre. It contains oxygenated and deoxygenated haemoglobin concentration changes from 30 source-detector locations, converted to BIDS-NIRS (SNIRF) from a public Zenodo release. The data support classification of migraine patients versus healthy controls using prefrontal deoxyhaemoglobin responses to a postural task.",
+  "methods_description": "Cortical hemodynamic activity was recorded with a NIRx NIRSport fNIRS device (760 and 850 nm) using a probe with 22 long and 8 short separation channels over prefrontal and premotor cortex, sampled at about 7.81 Hz. Optical density data were converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2. Participants performed fast and slow seated head-down-to-knees manoeuvres.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -23,7 +23,9 @@
       "term": "fNIRS"
     },
     {
-      "term": "migraine"
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
     },
     {
       "term": "prefrontal cortex"
@@ -36,12 +38,6 @@
     },
     {
       "term": "machine learning classification"
-    },
-    {
-      "term": "near-infrared spectroscopy"
-    },
-    {
-      "term": "hemodynamics"
     }
   ],
   "related_identifiers": [
@@ -80,11 +76,12 @@
     ".mat",
     ".md",
     ".py",
+    ".pyc",
     ".sh",
     ".snirf",
     ".tsv",
     ".txt",
     ".yml"
   ],
-  "source_hash": "9d3c5d245b8e7f3e00b46a70c91a8a0fb13428084cb83a4bf73f3cd5caf0b56c"
+  "source_hash": "1eb38f50672a497947631f696ea0d6a3ae60dbb657eaca406132c56f907bcfdb"
 }
