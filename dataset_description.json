@@ -1,5 +1,5 @@
 {
-  "Name": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)",
+  "Name": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
   "License": "CC-BY-4.0",
@@ -26,12 +26,13 @@
   "SourceDatasets": [
     {
       "DOI": "10.5281/zenodo.23689767",
-      "URL": "https://zenodo.org/records/23689767"
+      "URL": "https://zenodo.org/records/23689767",
+      "Version": "2026"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/brainsci16090927).",
   "EthicsApprovals": [
     "Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye"
   ],
-  "Version": "1.0.15"
+  "Version": "1.0.16"
 }

@@ -183,5 +183,6 @@
   "The release holds MBLL concentration changes (HBO_raw / HB_raw), not raw intensities; Hb unit derived from the data (mM)"
  ],
  "paper_doi": "10.3390/brainsci16090927",
- "paper_title": "Machine Learning Classification of Migraine Using fNIRS During a Postural Task"
+ "paper_title": "Machine Learning Classification of Migraine Using fNIRS During a Postural Task",
+ "name": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls"
 }

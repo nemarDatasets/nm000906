@@ -1,1 +1,1 @@
-2026-11-05T21:41:16Z goal300 convert lane review=/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/goal300/convert/review/zenodo_23689767.md (+ zenodo_23689767.recheck.md RESOLVED) load=LOAD_OK (/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/loadcheck/zenodo_23689767.json)
+2026-11-05T21:41:16Z goal300 convert lane review=<PATH_TO_DATA> (+ zenodo_23689767.recheck.md RESOLVED) load=LOAD_OK (<PATH_TO_DATA>)

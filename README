@@ -1,4 +1,4 @@
-# Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)
+# Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3390%2Fbrainsci16090927-blue)](https://doi.org/10.3390/brainsci16090927)
 
@@ -16,9 +16,19 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 - Licence stated by the source: CC-BY-4.0
 - Associated paper: doi:10.3390/brainsci16090927 (Machine Learning Classification of Migraine Using fNIRS During a Postural Task) [dataset config (reviewed)]
 
+## Directory layout
+
+- `dataset_description.json`: BIDS metadata (`DatasetType: "derivative"`, `License: "CC-BY-4.0"`, institutional `EthicsApprovals`, `GeneratedBy`, and pinned `SourceDatasets` Version `2026`).
+- `README`, `CHANGES`, `LICENSE`: Dataset documentation, tab-delimited release history, and official `CC-BY-4.0` legal code.
+- `participants.tsv` and `participants.json`: **94** participants with diagnostic `group` (`HC` = 52 healthy controls, `MP` = 42 migraine patients).
+- `task-headdown_events.json`: Event dictionary for fast and slow seated head-down-to-knees manoeuvres (564 events across 94 runs).
+- `sub-*/nirs/`: **94** participant folders, each holding 1 SNIRF recording (`*_task-headdown_nirs.snirf`, **60** channels at **7.81 Hz**), `*_nirs.json`, `*_channels.tsv`, `*_optodes.tsv`, `*_coordsystem.json`, and `*_events.tsv`.
+- `sourcedata/`: 10 source and provenance files (`sourcedata/zenodo_23689767/Rawdata_HC.mat`, `Rawdata_MP.mat`, `FullHemodynamicAnalysesScript.m`, `MANIFEST.tsv`, `EXCLUDED.tsv`; `sourcedata/paper/10.3390_brainsci16090927.txt`, `LICENSE.txt`; `sourcedata/subject_map.tsv`, `README`, `LICENCE-source.txt`).
+- `code/`: Conversion scripts (`code/conversion/`), processing pipeline (`code/processing/`), quality checks (`code/qc/`), and paper verification records (`code/paper_match/`, `code/review/`).
+
 ## Contents of this copy
 
-- Recordings converted: 94 of 94 selected (table files in the release); subjects: 94; total duration: 9.289 h.
+- Recordings converted: **94** of 94 SNIRF recordings across **94** participants (`sub-*`); **60** channels per recording (30 source-detector locations x 2 chromophores `NIRSCWHBO` and `NIRSCWHBR`; 5,640 channels across all 94 runs); sampling rate **7.81 Hz** (`7.8097` Hz from `DATA(k).t`, nominal `7.8125` Hz); total duration: `9.289` h.
 - fNIRS recording files found by the census, by format: {'table': 2}. Only the table files were converted.
 - Other files in the release, not converted (file type: count, from the census inventory): {'xlsx': 1, '': 1, 'm': 1}. They stay available from the source repository.
 - Converted: HBO_raw and HB_raw (HbO / HbR concentration changes from the modified Beer-Lambert law, Homer2, at the acquisition rate) with t and STIM. Not converted: the derived copies in the same structs (HBOw/HBw wavelet-denoised, HBOx/HBx, HBOxd/HBxd decimated to fsd = 1.953 Hz, HBOf/HBf filtered, td), BAD (30 x 2 channel flags), indf/inds/DUR (decimated event indices), All results.xlsx (analysis results) and FullHemodynamicAnalysesScript.m (analysis code).

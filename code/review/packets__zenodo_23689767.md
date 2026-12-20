@@ -1,9 +1,9 @@
 # Review packet: zenodo_23689767
 
 - cid: zenodo:23689767 | family: mat | census format: mat | device: NIRx NIRSport | licence: cc-by-4.0 | census hours  | census participants 94
-- BIDS tree: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/work/zenodo_23689767/bids
-- converter snapshot: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/6cfe19c71b/scripts/fnirs_bids (commit 6cfe19c71b)
-- dataset config: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/6cfe19c71b/scripts/fnirs_bids/configs/zenodo_23689767.json
+- BIDS tree: <PATH_TO_DATA>
+- converter snapshot: <PATH_TO_DATA> (commit 6cfe19c71b)
+- dataset config: <PATH_TO_DATA>
 
 ## Gate report
 ```json
@@ -111,7 +111,7 @@
     {
       "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
       "Version": "6cfe19c71b",
-      "CodeURL": "https://github.com/bruAristimunha/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids",
+      "CodeURL": "https://github.com/nemarDatasets/nm000906/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS for a private NEMAR copy"
     }
   ],

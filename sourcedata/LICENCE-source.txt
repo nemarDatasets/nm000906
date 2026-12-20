@@ -1,4 +1,4 @@
-Licence of the original release (zenodo:23689767) as stated by the source: cc-by-4.0
-Licence URL: unknown
-Licence statement source: unknown
-Redistribution (census reading of the licence): unknown
+Licence of the original release (zenodo:23689767) as stated by the source: CC-BY-4.0
+Licence URL: https://creativecommons.org/licenses/by/4.0/legalcode
+Licence statement source: DataCite rightsList
+Redistribution (census reading of the licence): open
