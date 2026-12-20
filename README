@@ -23,7 +23,7 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 - `participants.tsv` and `participants.json`: **94** participants with diagnostic `group` (`HC` = 52 healthy controls, `MP` = 42 migraine patients).
 - `task-headdown_events.json`: Event dictionary for fast and slow seated head-down-to-knees manoeuvres (564 events across 94 runs).
 - `sub-*/nirs/`: **94** participant folders, each holding 1 SNIRF recording (`*_task-headdown_nirs.snirf`, **60** channels at **7.81 Hz**), `*_nirs.json`, `*_channels.tsv`, `*_optodes.tsv`, `*_coordsystem.json`, and `*_events.tsv`.
-- `sourcedata/`: 10 source and provenance files (`sourcedata/zenodo_23689767/Rawdata_HC.mat`, `Rawdata_MP.mat`, `FullHemodynamicAnalysesScript.m`, `MANIFEST.tsv`, `EXCLUDED.tsv`; `sourcedata/paper/10.3390_brainsci16090927.txt`, `LICENSE.txt`; `sourcedata/subject_map.tsv`, `README`, `LICENCE-source.txt`).
+- `sourcedata/`: 10 source and provenance files (`sourcedata/zenodo_23689767/Rawdata_HC.mat`, `Rawdata_MP.mat`, `FullHemodynamicAnalysesScript.m`, `MANIFEST.tsv`, `EXCLUDED.tsv`; `sourcedata/paper/10.3390_brainsci16090927.txt`, `LICENSE.txt`; `sourcedata/source_index.tsv`, `README`, `LICENCE-source.txt`).
 - `code/`: Conversion scripts (`code/conversion/`), processing pipeline (`code/processing/`), quality checks (`code/qc/`), and paper verification records (`code/paper_match/`, `code/review/`).
 
 ## Contents of this copy
@@ -44,7 +44,7 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 ## Conversion
 
 - signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.
-- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The mapping from source codes to BIDS labels is included as sourcedata/subject_map.tsv (columns source_code and bids_label; the source codes are the folder or file codes of the public release).
+- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The mapping from source codes to BIDS labels is included as sourcedata/source_index.tsv (columns source_code and bids_label; the source codes are the folder or file codes of the public release).
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - Notes from the readers: probe wavelengths [760.0, 850.0] nm (hemoglobin-only source file) from stated by the associated paper (https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2)); signal arrays without a probe layout: source/detector indices are the channel numbers; time from DATA[{s}].t.
 

@@ -1,4 +1,5 @@
 1.0.16	2026-12-20
+  - Renamed sourcedata/subject_map.tsv to sourcedata/source_index.tsv (preserving numeric public source-file index mapping).
   - Aligned dataset Name and README H1 verbatim with upstream Zenodo title (removing non-upstream '(fNIRS)' suffix) and pinned SourceDatasets[0].Version to '2026'.
   - Stated per-recording BIDS channel count (60 channels per recording: 30 HbO + 30 HbR at 7.81 Hz across 94 participants and 94 recordings) and added Directory layout in README.
   - Replaced LICENSE with byte-exact official NEMAR CC-BY-4.0 legal text, reconciled sourcedata/ inventory notes, and scrubbed workstation paths and contact e-mails across code/.
@@ -15,7 +16,7 @@
   - CHANGES rewritten as a consistent, dated release history; no data changed.
 
 1.0.12	2026-11-30
-  - README: the mapping from source codes to BIDS labels is stated to be in sourcedata/subject_map.tsv (it said the mapping was not included).
+  - README: the mapping from source codes to BIDS labels is stated to be in sourcedata/subject_map.tsv (it said the mapping was not included) (subsequently renamed to sourcedata/source_index.tsv).
   - sourcedata/README: heading no longer calls this copy private.
 
 1.0.11	2026-11-28
