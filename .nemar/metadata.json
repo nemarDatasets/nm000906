@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "This dataset provides prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants, healthy controls and interictal migraine patients, during a seated head-down-to-knees manoeuvre. It contains oxygenated and deoxygenated haemoglobin concentration changes from 30 source-detector locations, converted to BIDS-NIRS (SNIRF) from a public Zenodo release. The data support classification of migraine patients versus healthy controls using prefrontal deoxyhaemoglobin responses to a postural task.",
-  "methods_description": "Cortical hemodynamic activity was recorded with a NIRx NIRSport fNIRS device (760 and 850 nm) using a probe with 22 long and 8 short separation channels over prefrontal and premotor cortex, sampled at about 7.81 Hz. Optical density data were converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2. Participants performed fast and slow seated head-down-to-knees manoeuvres.",
+  "description": "Prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants (52 healthy controls and 42 migraine patients) collected during a seated head-down-to-knees postural maneuver. The BIDS-NIRS (SNIRF) copy contains oxygenated and deoxygenated haemoglobin concentration changes from 30 source-detector locations, with event markers for fast and slow maneuvers. The data support classification of migraine patients versus healthy controls using prefrontal deoxyhemoglobin measures.",
+  "methods_description": "Cortical hemodynamics were recorded with a NIRx NIRSport fNIRS device (760 and 850 nm) using a probe with long and short separation channels over the prefrontal and premotor cortex, sampled at about 7.81 Hz. Optical density was converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2. Participants performed fast and slow seated head-down-to-knees maneuvers.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -28,7 +28,9 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
     },
     {
-      "term": "prefrontal cortex"
+      "term": "Prefrontal Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
     },
     {
       "term": "deoxyhemoglobin"
@@ -76,12 +78,11 @@
     ".mat",
     ".md",
     ".py",
-    ".pyc",
     ".sh",
     ".snirf",
     ".tsv",
     ".txt",
     ".yml"
   ],
-  "source_hash": "1eb38f50672a497947631f696ea0d6a3ae60dbb657eaca406132c56f907bcfdb"
+  "source_hash": "09ffd888c3f837b6ea76cc75c423890865c6a37ecf31731c1ad312516f113dbb"
 }
