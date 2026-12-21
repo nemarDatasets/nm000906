@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "This dataset contains prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants (52 healthy controls and 42 migraine patients) during a seated head-down-to-knees manoeuvre. It provides oxygenated and deoxygenated haemoglobin concentration changes from 30 source-detector locations, converted to BIDS-NIRS (SNIRF). The data support classification of migraine patients versus healthy controls using prefrontal deoxyhemoglobin responses.",
-  "methods_description": "Cortical hemodynamic activity was recorded with a NIRx NIRSport fNIRS device (760 and 850 nm) using a probe with 22 long and 8 short separation channels over the prefrontal and premotor cortex, sampled at about 7.81 Hz. Optical density data were converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2. Participants performed fast and slow seated head-down-to-knees manoeuvres.",
+  "description": "This dataset contains prefrontal functional near-infrared spectroscopy (fNIRS) recordings from 94 participants (52 healthy controls and 42 migraine patients) during a seated head-down-to-knees manoeuvre. It provides oxygenated and deoxygenated haemoglobin concentration changes, converted to BIDS-NIRS (SNIRF) from a public Zenodo release. The data support classification of migraine patients versus healthy controls using prefrontal deoxyhemoglobin measures. Note: the associated paper reports 50 interictal migraine patients, whereas the public release contains 42 migraine patients (MP).",
+  "methods_description": "Cortical hemodynamic activity was recorded with a NIRx NIRSport fNIRS device (760 and 850 nm) using a probe with 22 long and 8 short separation channels over prefrontal and premotor cortex, sampled at about 7.81 Hz. Optical density was converted to HbO and HbR concentration changes with the modified Beer-Lambert law in Homer2. Participants performed fast and slow seated head-down-to-knees manoeuvres.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -23,25 +23,27 @@
       "term": "fNIRS"
     },
     {
-      "term": "Migraine Disorders",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
+      "term": "migraine"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
-    },
-    {
-      "term": "Prefrontal Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
+      "term": "prefrontal cortex"
     },
     {
       "term": "deoxyhemoglobin"
     },
     {
       "term": "head-down-to-knees maneuver"
+    },
+    {
+      "term": "machine learning classification"
+    },
+    {
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH"
     }
   ],
   "related_identifiers": [
@@ -86,5 +88,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "83547e0c8cebf58d2c5339e4a97ad866c0bbb7dc0a0440c2956e3cdf686ed95a"
+  "source_hash": "1ea923c5a998af2f8d42ec1fb75c71fa33f57afecbd43b5838fa222f587635c7"
 }
