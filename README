@@ -2,7 +2,7 @@
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.3390%2Fbrainsci16090927-blue)](https://doi.org/10.3390/brainsci16090927)
 
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
+NEMAR BIDS release of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
 ## Dataset type: derivative
 - dataset_description.json says DatasetType "derivative" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.
 - The associated paper (text copy in sourcedata/paper/10.3390_brainsci16090927.txt) says: "The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts." Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, as documented in this README. Source format as read by the converter: signal tables.
@@ -104,7 +104,7 @@ Acquisition facts that the recording files do not state, with where each value c
 ## Paper and verification
 
 - Paper: Emre Yorgancıgil (first author) (2026). Machine Learning Classification of Migraine Using fNIRS During a Postural Task. Brain Sciences. https://doi.org/10.3390/brainsci16090927
-- Association with this dataset: confirmed (data statement: Zenodo record of the same group's head-down-to-knees prefrontal fNIRS data (migraine vs controls) / deposit ReferencesAndLinks doi:10.5281/zenodo.23689767; N: 52 healthy controls + 50 migraine patients / deposit 94 sub-* folders (HC 52, MP 42); task: fast and slow head-down-to-knees manoeuvre / deposit TaskName headdown; device: NIRSport, 8 sources + 8 detectors, 760/850 nm, 7.81 Hz, 22 long + 8 short channels / deposit NIRx NIRSport, ~7.81 Hz, 30 pairs; authors: Yorgancıgil E. et al. (Brain Sciences 2026) / deposit Authors: Yorgancıgil, Emre).
+- Companion publication match: verified (data statement: Zenodo record of the same group's head-down-to-knees prefrontal fNIRS data (migraine vs controls) / deposit ReferencesAndLinks doi:10.5281/zenodo.23689767; N: 52 healthy controls + 50 migraine patients / deposit 94 sub-* folders (HC 52, MP 42); task: fast and slow head-down-to-knees manoeuvre / deposit TaskName headdown; device: NIRSport, 8 sources + 8 detectors, 760/850 nm, 7.81 Hz, 22 long + 8 short channels / deposit NIRx NIRSport, ~7.81 Hz, 30 pairs; authors: Yorgancıgil E. et al. (Brain Sciences 2026) / deposit Authors: Yorgancıgil, Emre).
 - Checked against this deposit at commit c7ee68ac8cb9 (match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
 - Agrees (3): device.make (NIRx); device.model (NIRSport); device.sampling_rate_hz (7.81).
 - Filled in from the paper (1): NIRSPlacementScheme = montage relative to the 10-5 system, over prefrontal cortex, premotor cortex (see README) in *_nirs.json (94 files) (doi:10.3390/brainsci16090927, 2. Materials and Methods > 2.3. Data Preprocessing and Feature Extraction, paragraph 13; note: used for registration of the sensitivity profile; rule: descriptive).
