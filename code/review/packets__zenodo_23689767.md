@@ -109,7 +109,7 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Name": "fnirs_bids converter",
       "Version": "6cfe19c71b",
       "CodeURL": "https://github.com/nemarDatasets/nm000906/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR deposit"
@@ -283,11 +283,11 @@ Acquisition facts that the recording files do not state, with where each value c
 | Fact | Value | Source | Quote | Confidence |
 |---|---|---|---|---|
 | Wavelengths (nm) | 760.0, 850.0 | https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2) | The fNIRS probe was equipped with eight light-emitting sources (760 and 850 nm) and eight detectors. | paper |
-| Sampling frequency (Hz) | 7.8125 | Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)) | fs 7.8125; t diff 0.12805 | stated |
+| Sampling frequency (Hz) | 7.8125 | Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (direct inspection of released source files) | fs 7.8125; t diff 0.12805 | stated |
 | Device | NIRx NIRSport | https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2) | Cortical hemodynamic activity was recorded with an fNIRS neuroimaging device (NIRSport, NIRx Medical Technologies, Berlin, Germany). A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions. | paper |
 | Channel kinds | HbO (DATA(k).HBO_raw) and HbR (DATA(k).HB_raw) concentration changes, 30 chan... | FullHemodynamicAnalysesScript.m header and segmentation block; Rawdata_*.mat field names | Chromophores Hb (HB), HbO (HBO) and HbT (HBT) ... Control(s).HBTxd=Control(s).HBOxd+Control(s).HBxd; | stated |
-| Hemoglobin unit | mM | R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b) | HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant) | derived-from-data |
-| Channel layout | one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.... | R6/logs/g3c-e-insp1-b.log (goal300/convert/insp/e/insp1.py b) | DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR') | stated |
+| Hemoglobin unit | mM | direct inspection of released source files | HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant) | derived-from-data |
+| Channel layout | one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.... | direct inspection of released source files | DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR') | stated |
 
 - Flag: Hemoglobin unit not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
 - Wavelengths (nm): the files hold HbO/HbR only; the wavelengths fill the SNIRF probe. The paper is the same group's study of the same head-down-to-knees protocol (52 HC as here); the Zenodo record does not name a paper
@@ -322,7 +322,7 @@ Acquisition facts that the recording files do not state, with where each value c
     "sampling_frequency": {
       "Value": 7.8125,
       "Confidence": "stated",
-      "Source": "Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b))",
+      "Source": "Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (direct inspection of released source files)",
       "Quote": "fs 7.8125; t diff 0.12805",
       "Note": "paper: 'Raw optical signals were acquired at a sampling rate of 7.81 Hz'. The time vector is written from DATA(k).t, whose steps are 0.128046 s (7.8097 Hz), so the BIDS SamplingFrequency computed from it is 7.8097, 0.04 % below the nominal DATA(k).fs"
     },

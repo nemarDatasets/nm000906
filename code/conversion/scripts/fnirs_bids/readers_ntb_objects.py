@@ -3,7 +3,7 @@ nirs.core.Data MCOS objects, one planned recording per object with labels read f
 readers_nirstoolbox, reader `nirstoolbox` / block `ntb`, which selects elements by a description regex).
 
 scipy.io cannot read MATLAB class objects (MCOS); the file is read with mat-io (`matio.load_from_mat`, PyPI mat-io). The
-mat-io install dir is found from the environment variable FNIRS_MATIO_PATH (a `pip install --target` dir) or the goal300
+mat-io install dir is found from the environment variable FNIRS_MATIO_PATH (a `pip install --target` dir) or the conversion_batch
 lane dir below; mat-io is imported only when a file is read.
 
 nirs.core.Data properties used: data [time x channel], time [time x 1] (s), probe.link (table source / detector / type;

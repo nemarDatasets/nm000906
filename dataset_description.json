@@ -14,10 +14,10 @@
   "GeneratedBy": [
     {
       "Name": "Depositor processing (as released)",
-      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (text copy in sourcedata/paper/10.3390_brainsci16090927.txt) says: \"The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts.\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables."
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (text copy in sourcedata/paper/10.3390_brainsci16090927.txt) says: \"The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts.\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, see dataset README for details. Source format as read by the converter: signal tables."
     },
     {
-      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Name": "fnirs_bids converter",
       "Version": "6cfe19c71b",
       "CodeURL": "https://github.com/nemarDatasets/nm000906/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"

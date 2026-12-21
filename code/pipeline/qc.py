@@ -1,4 +1,4 @@
-"""Unit and channel-distribution QC of a BIDS-NIRS tree (enrich lane, Converter 5 Nov 2026 10:52 UTC).
+"""Unit and channel-distribution QC of a BIDS-NIRS tree (metadata-enrichment step, Converter 5 Nov 2026 10:52 UTC).
 
 Read-only on the tree. For every *_nirs.snirf recording it reads the SNIRF file (h5py), its channels.tsv, nirs.json and
 events.tsv and checks:

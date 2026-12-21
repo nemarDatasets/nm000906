@@ -125,7 +125,7 @@
  },
  "group_regex": "Rawdata_(HC|MP)\\.mat$",
  "subjects_expected": 94,
- "subjects_evidence": "Rawdata_HC.mat DATA 1x52 struct array (healthy controls) + Rawdata_MP.mat DATA 1x42 (migraine patients); participant code DATA(k).name, 94 distinct codes, none shared between the files (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)). Paper (Brain Sci 2026;16:927) enrolled 52 HC and 50 MP; the analysis script also loads a third file EkMigrenTilt.mat (additional migraine recordings) that is not in this release",
+ "subjects_evidence": "Rawdata_HC.mat DATA 1x52 struct array (healthy controls) + Rawdata_MP.mat DATA 1x42 (migraine patients); participant code DATA(k).name, 94 distinct codes, none shared between the files (direct inspection of released source files). Paper (Brain Sci 2026;16:927) enrolled 52 HC and 50 MP; the analysis script also loads a third file EkMigrenTilt.mat (additional migraine recordings) that is not in this release",
  "task": "headdown",
  "arrays": {
   "container": "mat",
@@ -158,7 +158,7 @@
    }
   ]
  },
- "events_note": "Events from DATA(k).STIM (samples x 2, 0/1 at the 7.8125 Hz signal rate): one event per run of 1s, onset = first sample, duration = run length (157 samples = 20.1 s in every recording, the 20 s head-down hold stated by the paper and DUR = 20 in the file). Column 1 = fast head-down (onsets within 3 samples of DATA(k).indf x 4, the decimated fast-tilt indices the analysis script uses as 'fast'), column 2 = slow head-down (within 3 samples of inds x 4); three of each per participant in all 94 recordings (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)). Paper: 'fast head down with fast return to upright, and slow head down with slow return to upright. A 30 s rest period was applied after each fast and slow session ... repeated three times in random order'.",
+ "events_note": "Events from DATA(k).STIM (samples x 2, 0/1 at the 7.8125 Hz signal rate): one event per run of 1s, onset = first sample, duration = run length (157 samples = 20.1 s in every recording, the 20 s head-down hold stated by the paper and DUR = 20 in the file). Column 1 = fast head-down (onsets within 3 samples of DATA(k).indf x 4, the decimated fast-tilt indices the analysis script uses as 'fast'), column 2 = slow head-down (within 3 samples of inds x 4); three of each per participant in all 94 recordings (direct inspection of released source files). Paper: 'fast head down with fast return to upright, and slow head down with slow return to upright. A 30 s rest period was applied after each fast and slow session ... repeated three times in random order'.",
  "not_converted_note": "Converted: HBO_raw and HB_raw (HbO / HbR concentration changes from the modified Beer-Lambert law, Homer2, at the acquisition rate) with t and STIM. Not converted: the derived copies in the same structs (HBOw/HBw wavelet-denoised, HBOx/HBx, HBOxd/HBxd decimated to fsd = 1.953 Hz, HBOf/HBf filtered, td), BAD (30 x 2 channel flags), indf/inds/DUR (decimated event indices), All results.xlsx (analysis results) and FullHemodynamicAnalysesScript.m (analysis code).",
  "known_gaps": [
   "The Zenodo record names no paper (no related identifiers) and its title differs from the paper's; the paper Brain Sci 2026;16:927 (same first author, same NIRSport head-down-to-knees protocol, 52 healthy controls as here) was linked by the conversion lane, and the wavelengths and device come from it",

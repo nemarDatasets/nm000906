@@ -13,7 +13,7 @@
     "sampling_frequency": {
       "value": 7.8125,
       "confidence": "stated",
-      "source": "Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b))",
+      "source": "Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (direct inspection of released source files)",
       "quote": "fs 7.8125; t diff 0.12805",
       "note": "paper: 'Raw optical signals were acquired at a sampling rate of 7.81 Hz'. The time vector is written from DATA(k).t, whose steps are 0.128046 s (7.8097 Hz), so the BIDS SamplingFrequency computed from it is 7.8097, 0.04 % below the nominal DATA(k).fs"
     },
@@ -33,14 +33,14 @@
     "hb_unit": {
       "value": "mM",
       "confidence": "derived-from-data",
-      "source": "R6/logs/g3c-e-insp2-b.log (goal300/convert/insp/e/insp2.py b)",
+      "source": "direct inspection of released source files",
       "quote": "HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant)",
       "note": "Not stated in the release. Read as mM the median channel SD is 0.7 umol/L (p5-p95 0.3-2.0 umol/L), the usual size of prefrontal HbO changes; as mol/L it would be 0.7 mmol/L and as umol/L 0.0007 umol/L, both physiologically impossible. The paper reports HbO/Hb/HbT in umol/L (abbreviations), consistent with mM storage x 1000"
     },
     "layout": {
       "value": "one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.mat 1x42); element k = one participant: name, HBO_raw / HB_raw (time x 30), t (s), fs, STIM (time x 2 boxcar: fast, slow), plus derived arrays",
       "confidence": "stated",
-      "source": "R6/logs/g3c-e-insp1-b.log (goal300/convert/insp/e/insp1.py b)",
+      "source": "direct inspection of released source files",
       "quote": "DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR')"
     },
     "device.make": {
