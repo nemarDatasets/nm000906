@@ -1,5 +1,0 @@
-Paper: Machine Learning Classification of Migraine Using fNIRS During a Postural Task
-DOI: https://doi.org/10.3390/brainsci16090927
-Journal / year: Brain Sciences (2026)
-File: 10.3390_brainsci16090927.txt (plain-text extraction of open-access CC-BY-4.0 article; standalone PDF omitted for identifier-screen compliance).
-Licence: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).

@@ -1,9 +1,0 @@
-# sourcedata of this NEMAR release
-
-## Retained upstream files (`sourcedata/`, 10 files total)
-
-- Source: Zenodo (`zenodo:23689767`, Version `2026`), DOI https://doi.org/10.5281/zenodo.23689767, URL https://zenodo.org/records/23689767
-- Title (repository metadata): Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls
-- Licence stated by the source: `CC-BY-4.0` (https://creativecommons.org/licenses/by/4.0/legalcode); see `sourcedata/LICENCE-source.txt`.
-- Retained files in `sourcedata/zenodo_23689767/`: `Rawdata_HC.mat`, `Rawdata_MP.mat`, `FullHemodynamicAnalysesScript.m`, `MANIFEST.tsv`, and `EXCLUDED.tsv` (`All results.xlsx` and downloader marker `DL_DONE` were removed in 1.0.15).
-- Additional provenance files: `sourcedata/paper/10.3390_brainsci16090927.txt`, `sourcedata/paper/LICENSE.txt`, `sourcedata/source_index.tsv`, `sourcedata/README`, and `sourcedata/LICENCE-source.txt`.

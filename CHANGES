@@ -1,4 +1,5 @@
 1.0.16	2026-12-20
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Renamed sourcedata/subject_map.tsv to sourcedata/source_index.tsv (preserving numeric public source-file index mapping).
   - Aligned dataset Name and README H1 verbatim with upstream Zenodo title (removing non-upstream '(fNIRS)' suffix) and pinned SourceDatasets[0].Version to '2026'.
   - Stated per-recording BIDS channel count (60 channels per recording: 30 HbO + 30 HbR at 7.81 Hz across 94 participants and 94 recordings) and added Directory layout in README.
