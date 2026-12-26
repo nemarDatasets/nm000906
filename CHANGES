@@ -1,3 +1,10 @@
+1.0.17	2026-12-26
+  - EthicsApprovals and a new README Ethics section quote the approval and consent statements of the associated paper.
+  - README, code/README, code/conversion/run.sh and GeneratedBy no longer point to source files that are not in this copy; README lists which Zenodo files were converted.
+  - SourceDatasets Version set to the Zenodo publication date (2026-10-27), because the record states no version number.
+  - participants.json: group levels described. Unrelated repository names removed from two code comments.
+  - No recording, channel or event file changed.
+
 1.0.16	2026-12-20
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Renamed sourcedata/subject_map.tsv to sourcedata/source_index.tsv (preserving numeric public source-file index mapping).

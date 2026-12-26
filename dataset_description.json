@@ -14,7 +14,7 @@
   "GeneratedBy": [
     {
       "Name": "Depositor processing (as released)",
-      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (text copy in sourcedata/paper/10.3390_brainsci16090927.txt) says: \"The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts.\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, see dataset README for details. Source format as read by the converter: signal tables."
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (https://doi.org/10.3390/brainsci16090927) says: \"The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts.\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, see dataset README for details. Source format as read by the converter: signal tables."
     },
     {
       "Name": "fnirs_bids converter",
@@ -27,12 +27,12 @@
     {
       "DOI": "10.5281/zenodo.23689767",
       "URL": "https://zenodo.org/records/23689767",
-      "Version": "2026"
+      "Version": "2026-10-27"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/brainsci16090927).",
   "EthicsApprovals": [
-    "Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye"
+    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023)."
   ],
-  "Version": "1.0.16"
+  "Version": "1.0.17"
 }

@@ -1,8 +1,12 @@
 {
   "participant_id": {
-    "Description": "BIDS subject label (source code kept when it is a plain code; otherwise replaced by p### to avoid identifying names)"
+    "Description": "BIDS subject label, from the numeric participant code of the public release"
   },
   "group": {
-    "Description": "Group as given in the source"
+    "Description": "Diagnostic group, from the source file that holds the recording",
+    "Levels": {
+      "HC": "Healthy control (Rawdata_HC.mat)",
+      "MP": "Migraine patient (Rawdata_MP.mat)"
+    }
   }
 }

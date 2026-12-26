@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# First download the files of https://zenodo.org/records/23689767 into sourcedata/zenodo_23689767/ (not part of this copy).
 # Re-run the BIDS conversion of zenodo_23689767 from sourcedata/zenodo_23689767/ (converter commit 6cfe19c71b).
 # usage: bash code/conversion/run.sh <deposit root (this dataset)> <new output dir> [work dir]
 # Needs python 3.12 with code/conversion/requirements.txt. The converter reads the census record of the release

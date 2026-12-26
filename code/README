@@ -2,7 +2,7 @@
 
 - conversion/scripts/: the fnirs_bids converter exactly as it was at commit 6cfe19c71b (the commit that wrote this tree; GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/zenodo_23689767.json when one was used).
 - conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).
-- conversion/run.sh: re-runs the conversion from sourcedata/zenodo_23689767/ into a new directory (python + requirements.txt).
+- conversion/run.sh: re-runs the conversion into a new directory (python + requirements.txt). The original files are not in this copy: first download them from https://zenodo.org/records/23689767 into sourcedata/zenodo_23689767/ at the dataset root.
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
 - review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
 - qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv); see qc/README.
