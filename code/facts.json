@@ -30,13 +30,6 @@
       "quote": "Chromophores Hb (HB), HbO (HBO) and HbT (HBT) ... Control(s).HBTxd=Control(s).HBOxd+Control(s).HBxd;",
       "note": "paper Section 2.3: 'The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer-Lambert law [30], as already implemented in Homer2 scripts'"
     },
-    "hb_unit": {
-      "value": "mM",
-      "confidence": "derived-from-data",
-      "source": "direct inspection of released source files",
-      "quote": "HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant)",
-      "note": "Not stated in the release. Read as mM the median channel SD is 0.7 umol/L (p5-p95 0.3-2.0 umol/L), the usual size of prefrontal HbO changes; as mol/L it would be 0.7 mmol/L and as umol/L 0.0007 umol/L, both physiologically impossible. The paper reports HbO/Hb/HbT in umol/L (abbreviations), consistent with mM storage x 1000"
-    },
     "layout": {
       "value": "one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.mat 1x42); element k = one participant: name, HBO_raw / HB_raw (time x 30), t (s), fs, STIM (time x 2 boxcar: fast, slow), plus derived arrays",
       "confidence": "stated",

@@ -1,3 +1,8 @@
+1.0.19	2026-12-26
+  - Removed the inferred concentration unit from all 94 SNIRF recordings and marked units as n/a for all 5,640 channel rows. Signal values, time vectors and events are unchanged.
+  - Explained the display scaling in the source analysis script and updated the conversion configuration, unit checks and NeuralReport.
+  - Disabled participant index export in the bundled conversion and enrichment scripts.
+
 1.0.18	2026-12-26
   - Reconciled the release history with the current title, source inventory and metadata.
   - Distinguished the 94 deposited recordings from the 102 participants in the related paper. Scoped the ethics quotations to that paper in README.md and removed their dataset-wide attribution.

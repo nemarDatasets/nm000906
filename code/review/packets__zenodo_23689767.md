@@ -286,7 +286,7 @@ Acquisition facts that the recording files do not state, with where each value c
 | Sampling frequency (Hz) | 7.8125 | Rawdata_HC.mat / Rawdata_MP.mat: DATA(k).fs in all 94 elements; DATA(k).t steps 0.128046 s (direct inspection of released source files) | fs 7.8125; t diff 0.12805 | stated |
 | Device | NIRx NIRSport | https://doi.org/10.3390/brainsci16090927 (PMC13604787, Section 2.2) | Cortical hemodynamic activity was recorded with an fNIRS neuroimaging device (NIRSport, NIRx Medical Technologies, Berlin, Germany). A probe comprising 22 long and 8 short separation channels was positioned over the PFC and premotor cortex regions. | paper |
 | Channel kinds | HbO (DATA(k).HBO_raw) and HbR (DATA(k).HB_raw) concentration changes, 30 chan... | FullHemodynamicAnalysesScript.m header and segmentation block; Rawdata_*.mat field names | Chromophores Hb (HB), HbO (HBO) and HbT (HBT) ... Control(s).HBTxd=Control(s).HBOxd+Control(s).HBxd; | stated |
-| Hemoglobin unit | mM | direct inspection of released source files | HBO_raw per-channel std: HC median 0.000725 (p5 0.000301, p95 0.00171); MP median 0.000702 (p5 0.000290, p95 0.00202); HB_raw HC range -0.00071..0.0017 (first participant) | derived-from-data |
+| Hemoglobin unit | n/a | FullHemodynamicAnalysesScript.m, lines 833–834 | Display multiplier only. |
 | Channel layout | one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.... | direct inspection of released source files | DATA: struct array (1, 52) fields ('name', 'BAD', 'HBO_raw', 'HB_raw', 't', 'HBOw', 'HBw', 'HBOx', 'HBx', 'HBOxd', 'HBxd', 'td', 'fs', 'fsd', 'HBOf', 'HBf', 'STIM', 'indf', 'inds', 'DUR') | stated |
 
 - Flag: Hemoglobin unit not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
@@ -334,42 +334,42 @@ Acquisition facts that the recording files do not state, with where each value c
 ## sample sub-02/nirs/sub-02_task-headdown_channels.tsv
 ```
 name	type	source	detector	wavelength_nominal	units	status
-S1_D1 hbo	NIRSCWHBO	S1	D1	n/a	mM	good
-S1_D1 hbr	NIRSCWHBR	S1	D1	n/a	mM	good
-S2_D2 hbo	NIRSCWHBO	S2	D2	n/a	mM	good
-S2_D2 hbr	NIRSCWHBR	S2	D2	n/a	mM	good
-S3_D3 hbo	NIRSCWHBO	S3	D3	n/a	mM	good
-S3_D3 hbr	NIRSCWHBR	S3	D3	n/a	mM	good
-S4_D4 hbo	NIRSCWHBO	S4	D4	n/a	mM	good
-S4_D4 hbr	NIRSCWHBR	S4	D4	n/a	mM	good
-S5_D5 hbo	NIRSCWHBO	S5	D5	n/a	mM	good
-S5_D5 hbr	NIRSCWHBR	S5	D5	n/a	mM	good
-S6_D6 hbo	NIRSCWHBO	S6	D6	n/a	mM	good
-S6_D6 hbr	NIRSCWHBR	S6	D6	n/a	mM	good
-S7_D7 hbo	NIRSCWHBO	S7	D7	n/a	mM	good
-S7_D7 hbr	NIRSCWHBR	S7	D7	n/a	mM	good
-S8_D8 hbo	NIRSCWHBO	S8	D8	n/a	mM	good
-S8_D8 hbr	NIRSCWHBR	S8	D8	n/a	mM	good
-S9_D9 hbo	NIRSCWHBO	S9	D9	n/a	mM	good
-S9_D9 hbr	NIRSCWHBR	S9	D9	n/a	mM	good
-S10_D10 hbo	NIRSCWHBO	S10	D10	n/a	mM	good
-S10_D10 hbr	NIRSCWHBR	S10	D10	n/a	mM	good
-S11_D11 hbo	NIRSCWHBO	S11	D11	n/a	mM	good
-S11_D11 hbr	NIRSCWHBR	S11	D11	n/a	mM	good
-S12_D12 hbo	NIRSCWHBO	S12	D12	n/a	mM	good
-S12_D12 hbr	NIRSCWHBR	S12	D12	n/a	mM	good
-S13_D13 hbo	NIRSCWHBO	S13	D13	n/a	mM	good
-S13_D13 hbr	NIRSCWHBR	S13	D13	n/a	mM	good
-S14_D14 hbo	NIRSCWHBO	S14	D14	n/a	mM	good
-S14_D14 hbr	NIRSCWHBR	S14	D14	n/a	mM	good
-S15_D15 hbo	NIRSCWHBO	S15	D15	n/a	mM	good
-S15_D15 hbr	NIRSCWHBR	S15	D15	n/a	mM	good
-S16_D16 hbo	NIRSCWHBO	S16	D16	n/a	mM	good
-S16_D16 hbr	NIRSCWHBR	S16	D16	n/a	mM	good
-S17_D17 hbo	NIRSCWHBO	S17	D17	n/a	mM	good
-S17_D17 hbr	NIRSCWHBR	S17	D17	n/a	mM	good
-S18_D18 hbo	NIRSCWHBO	S18	D18	n/a	mM	good
-S18_D18 hbr	NIRSCWHBR	S18	D18	n/a	mM	good
+S1_D1 hbo	NIRSCWHBO	S1	D1	n/a	n/a	good
+S1_D1 hbr	NIRSCWHBR	S1	D1	n/a	n/a	good
+S2_D2 hbo	NIRSCWHBO	S2	D2	n/a	n/a	good
+S2_D2 hbr	NIRSCWHBR	S2	D2	n/a	n/a	good
+S3_D3 hbo	NIRSCWHBO	S3	D3	n/a	n/a	good
+S3_D3 hbr	NIRSCWHBR	S3	D3	n/a	n/a	good
+S4_D4 hbo	NIRSCWHBO	S4	D4	n/a	n/a	good
+S4_D4 hbr	NIRSCWHBR	S4	D4	n/a	n/a	good
+S5_D5 hbo	NIRSCWHBO	S5	D5	n/a	n/a	good
+S5_D5 hbr	NIRSCWHBR	S5	D5	n/a	n/a	good
+S6_D6 hbo	NIRSCWHBO	S6	D6	n/a	n/a	good
+S6_D6 hbr	NIRSCWHBR	S6	D6	n/a	n/a	good
+S7_D7 hbo	NIRSCWHBO	S7	D7	n/a	n/a	good
+S7_D7 hbr	NIRSCWHBR	S7	D7	n/a	n/a	good
+S8_D8 hbo	NIRSCWHBO	S8	D8	n/a	n/a	good
+S8_D8 hbr	NIRSCWHBR	S8	D8	n/a	n/a	good
+S9_D9 hbo	NIRSCWHBO	S9	D9	n/a	n/a	good
+S9_D9 hbr	NIRSCWHBR	S9	D9	n/a	n/a	good
+S10_D10 hbo	NIRSCWHBO	S10	D10	n/a	n/a	good
+S10_D10 hbr	NIRSCWHBR	S10	D10	n/a	n/a	good
+S11_D11 hbo	NIRSCWHBO	S11	D11	n/a	n/a	good
+S11_D11 hbr	NIRSCWHBR	S11	D11	n/a	n/a	good
+S12_D12 hbo	NIRSCWHBO	S12	D12	n/a	n/a	good
+S12_D12 hbr	NIRSCWHBR	S12	D12	n/a	n/a	good
+S13_D13 hbo	NIRSCWHBO	S13	D13	n/a	n/a	good
+S13_D13 hbr	NIRSCWHBR	S13	D13	n/a	n/a	good
+S14_D14 hbo	NIRSCWHBO	S14	D14	n/a	n/a	good
+S14_D14 hbr	NIRSCWHBR	S14	D14	n/a	n/a	good
+S15_D15 hbo	NIRSCWHBO	S15	D15	n/a	n/a	good
+S15_D15 hbr	NIRSCWHBR	S15	D15	n/a	n/a	good
+S16_D16 hbo	NIRSCWHBO	S16	D16	n/a	n/a	good
+S16_D16 hbr	NIRSCWHBR	S16	D16	n/a	n/a	good
+S17_D17 hbo	NIRSCWHBO	S17	D17	n/a	n/a	good
+S17_D17 hbr	NIRSCWHBR	S17	D17	n/a	n/a	good
+S18_D18 hbo	NIRSCWHBO	S18	D18	n/a	n/a	good
+S18_D18 hbr	NIRSCWHBR	S18	D18	n/a	n/a	good
 S1
 ```
 ## sample sub-02/nirs/sub-02_task-headdown_events.tsv

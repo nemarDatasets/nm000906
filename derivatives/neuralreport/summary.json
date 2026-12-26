@@ -1,6 +1,6 @@
 {
   "qc_passed": true,
-  "generated_at": "2026-12-26T13:31:55+00:00",
+  "generated_at": "2026-12-26T14:36:24+00:00",
   "dataset_id": "nm000906",
   "dataset_title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
   "modality": "fnirs",
@@ -209,7 +209,7 @@
       "study": "BidsFnirs",
       "task": "Other",
       "device": "fNIRS",
-      "report": "bidsfnirs/bidsfnirs_light_20261226T133143Z_validation.html",
+      "report": "bidsfnirs/bidsfnirs_light_20261226T143609Z_validation.html",
       "snapshot_key": "bidsfnirs_light",
       "figures": {},
       "primary": null,
@@ -227,36 +227,36 @@
       ],
       "branches": [],
       "owned": {},
-      "cache_root": "d31600f66b131b8c",
+      "cache_root": "c233031a87e10bb2",
       "complete": true
     },
-    "generated_at": "2026-12-26T13:31:43+00:00",
-    "invocation_id": "5d721d20ee404cb3b73a29a2d7b1157a",
+    "generated_at": "2026-12-26T14:36:09+00:00",
+    "invocation_id": "eb3d33bbb21d4c309a5d0ce20205c33f",
     "effective_query": "subject_index < 3",
     "projection": null,
     "timings": {
       "schema": 0,
       "extractors": {},
       "sections": {
-        "verdict": 0.0003953874111175537,
-        "overview": 0.0013810545206069946,
-        "data_volume": 0.003156527876853943,
-        "study_overview": 0.7985167801380157,
-        "sensor3d": 0.0002614259719848633,
-        "events": 0.010046139359474182,
-        "evoked": 7.62939453125e-06,
-        "decoding": 3.978610038757324e-06,
-        "drop_grid": 5.692243576049805e-06,
+        "verdict": 0.00043927133083343506,
+        "overview": 0.001263931393623352,
+        "data_volume": 0.0028819143772125244,
+        "study_overview": 0.6922361701726913,
+        "sensor3d": 0.0004035383462905884,
+        "events": 0.010597974061965942,
+        "evoked": 7.838010787963867e-06,
+        "decoding": 3.2782554626464844e-06,
+        "drop_grid": 5.647540092468262e-06,
         "encoding": 4.082918167114258e-06,
-        "connectivity": 4.544854164123535e-06,
-        "config": 0.009456783533096313,
-        "runtime": 0.00024127960205078125
+        "connectivity": 4.857778549194336e-06,
+        "config": 0.010931536555290222,
+        "runtime": 0.0002605915069580078
       },
       "subject_compute": {},
       "extractor_prepare": {},
       "cluster": "auto",
       "mode": "cached",
-      "recorded_at": "2026-12-26T13:31:43+00:00",
+      "recorded_at": "2026-12-26T14:36:09+00:00",
       "context": {
         "study": "BidsFnirs",
         "task": null,
@@ -264,18 +264,19 @@
         "cluster": "auto",
         "analysis": "fc8fb4dca69ab045637754c48f7991ed0c531f1d47f40843681b5c92c72b42e8"
       },
-      "total_s": 1.7366866171360016,
-      "accounted_s": 1.526713564991951,
-      "overhead_s": 0.2099730521440506,
+      "total_s": 3.149857595562935,
+      "accounted_s": 2.7716107070446014,
+      "overhead_s": 0.37824688851833344,
       "phases": {
-        "events loading (Study.run)": 0.5291338562965393,
-        "events url map": 0.08464907109737396,
-        "figures build": 0.0052715688943862915,
-        "verdict": 0.0008344650268554688,
-        "report + figures": 0.906824603676796
+        "events loading (Study.run)": 0.7831801623106003,
+        "events url map": 1.1778198331594467,
+        "figures build": 0.005876362323760986,
+        "verdict": 0.0008535236120223999,
+        "report + figures": 0.8038808256387711
       },
       "steps": {}
-    }
+    },
+    "single_file_report": "bidsfnirs/bidsfnirs_light_20261226T143609Z_validation.single.html"
   },
   "failures": []
 }

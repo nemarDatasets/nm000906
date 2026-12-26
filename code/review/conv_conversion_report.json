@@ -4838,10 +4838,6 @@
       "value": "HbO (DATA(k).HBO_raw) and HbR (DATA(k).HB_raw) concentration changes, 30 channels each",
       "confidence": "stated"
     },
-    "hb_unit": {
-      "value": "mM",
-      "confidence": "derived-from-data"
-    },
     "layout": {
       "value": "one MATLAB struct array DATA per group file (Rawdata_HC.mat 1x52, Rawdata_MP.mat 1x42); element k = one participant: name, HBO_raw / HB_raw (time x 30), t (s), fs, STIM (time x 2 boxcar: fast, slow), plus derived arrays",
       "confidence": "stated"

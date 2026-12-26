@@ -35,8 +35,8 @@
       }
     ],
     "time_var": "DATA[{s}].t",
-    "unit": "mM",
-    "unit_source": "derived from the data (facts hb_unit): the release does not state the unit",
+    "unit": "",
+    "unit_source": "Unspecified. The analysis script sets a display multiplier and leaves hemoUnit empty.",
     "channels_source": "DATA(k).HBO_raw / HB_raw columns 1..30 = the release's channel numbers (FullHemodynamicAnalysesScript.m: short=[3 7 10 15 20 23 27 30], long = the other 22)",
     "events": [
       {
@@ -59,7 +59,7 @@
     "The Zenodo record names no paper (no related identifiers) and its title differs from the paper's; the paper Brain Sci 2026;16:927 (same first author, same NIRSport head-down-to-knees protocol, 52 healthy controls as here) was linked by the conversion lane, and the wavelengths and device come from it",
     "No raw light intensities or optical densities are released: the signals are HbO/HbR concentration changes computed by the authors (Homer2 modified Beer-Lambert law, paper Section 2.3); wavelengths 760/850 nm from the paper fill the probe",
     "No source/detector pairs or optode positions are released: source and detector indices are the release's channel numbers 1-30. Channels 3, 7, 10, 15, 20, 23, 27 and 30 are the short-separation channels (analysis script variable short), the other 22 are 3 cm long channels (paper)",
-    "The release gives no Hb unit for HBO_raw / HB_raw: mM is derived from the value range (facts hb_unit); the paper reports results in umol/L",
+    "The release does not specify the units of HBO_raw and HB_raw.",
     "BAD (30 x 2 per participant, 0/1 flags, non-zero in 30 of 52 HC and 28 of 42 MP files) is not documented in the release and not converted; the paper replaces NaN channels by the mean of valid channels after preprocessing, the released *_raw arrays hold no NaN",
     "The release holds 42 migraine-patient recordings; the paper reports 50 migraine patients. The release does not say whether its recordings are a subset of the paper's cohort (the analysis script also loads a third input, EkMigrenTilt.mat, that is not in this release)",
     "Participant labels are the release's codes DATA(k).name without the trailing underscore; group (HC / MP) from the file name",
@@ -75,7 +75,7 @@
   "license": "CC-BY-4.0",
   "license_evidence": "Zenodo API records/23689767 metadata.license.id 'cc-by-4.0'",
   "known_issues": [
-    "The release holds MBLL concentration changes (HBO_raw / HB_raw), not raw intensities; Hb unit derived from the data (mM)"
+    "HbO and HbR are concentration changes with unspecified units."
   ],
   "paper_doi": "10.3390/brainsci16090927",
   "paper_title": "Machine Learning Classification of Migraine Using fNIRS During a Postural Task",

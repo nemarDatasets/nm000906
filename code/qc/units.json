@@ -1,23 +1,25 @@
 {
  "id": "zenodo_23689767",
  "qc_version": "qc-1",
- "tree": "<PATH_TO_DATA>",
+ "tree": ".",
  "n_recordings": 94,
  "n_read": 94,
  "read_errors": [],
  "by_type": {
   "hbo": {
    "recordings": 94,
-   "verdict": "OK",
+   "verdict": "NOT_STATED",
    "verdict_counts": {
-    "OK": 94
+    "NOT_STATED": 94
    },
-   "reasons": {},
+   "reasons": {
+    "unit as released, not stated": 94
+   },
    "units_channels_tsv": {
-    "mM": 2820
+    "n/a": 2820
    },
    "units_snirf": {
-    "mM": 2820
+    "none": 2820
    },
    "median_channel_sd_p50": 0.000712529,
    "median_channel_sd_range": [
@@ -25,21 +27,25 @@
     0.00169065
    ],
    "median_level_p50": -0.000221394,
-   "magnitude_suggests": {},
+   "magnitude_suggests": {
+    "mM": 94
+   },
    "flag_examples": []
   },
   "hbr": {
    "recordings": 94,
-   "verdict": "OK",
+   "verdict": "NOT_STATED",
    "verdict_counts": {
-    "OK": 94
+    "NOT_STATED": 94
    },
-   "reasons": {},
+   "reasons": {
+    "unit as released, not stated": 94
+   },
    "units_channels_tsv": {
-    "mM": 2820
+    "n/a": 2820
    },
    "units_snirf": {
-    "mM": 2820
+    "none": 2820
    },
    "median_channel_sd_p50": 0.000180894,
    "median_channel_sd_range": [
@@ -47,7 +53,9 @@
     0.000563393
    ],
    "median_level_p50": -2.38757e-05,
-   "magnitude_suggests": {},
+   "magnitude_suggests": {
+    "mM": 94
+   },
    "flag_examples": []
   }
  },
@@ -91,7 +99,10 @@
   "recordings_units_suspect": {},
   "examples_outside": []
  },
- "problems": [],
- "verdict": "OK",
- "seconds": 7.0
+ "problems": [
+  "hbo: unit as released, not stated (magnitudes suggest mM)",
+  "hbr: unit as released, not stated (magnitudes suggest mM)"
+ ],
+ "verdict": "NOT_STATED",
+ "seconds": 36.0
 }
