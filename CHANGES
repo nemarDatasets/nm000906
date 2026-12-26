@@ -1,3 +1,6 @@
+1.0.25	2026-12-26
+  - Added short_channel flags and ShortChannelCount to all 94 runs. The converter uses the eight short pairs defined in the Zenodo analysis script. Each pair contributes two channel rows. Refreshed NeuralReport and documented its scope.
+
 1.0.24	2026-12-26
   - Condensed the release history while retaining every dated entry. No data or processing changes.
 

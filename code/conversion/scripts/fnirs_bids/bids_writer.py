@@ -88,6 +88,24 @@ def channels_rows(rec: Recording):
     return ['name', 'type', 'source', 'detector', 'wavelength_nominal', 'units', 'status'], rows
 
 
+def mark_short_columns(header, rows, columns):
+    """Apply a one-based source-column designation to paired HbO/HbR rows."""
+    pairs = {}
+    for row in rows:
+        source = row[header.index('source')]
+        column = int(source[1:])
+        if source != f'S{column}' or row[header.index('detector')] != f'D{column}':
+            raise ValueError('Expected column-based source and detector labels')
+        pairs.setdefault(column, []).append(row[header.index('type')])
+    if set(pairs) != set(range(1, 31)) or any(
+            sorted(types) != ['NIRSCWHBO', 'NIRSCWHBR'] for types in pairs.values()):
+        raise ValueError('Expected 30 paired HbO and HbR columns')
+    if len(set(columns)) != len(columns) or not set(columns) <= pairs.keys():
+        raise ValueError('Invalid short-separation column list')
+    flags = [int(row[header.index('source')][1:]) in columns for row in rows]
+    return header + ['short_channel'], [row + [str(flag).lower()] for row, flag in zip(rows, flags)], sum(flags)
+
+
 def merge_source_channels(head, rows, src):
     """Take type/units/status/status_description from a source BIDS channels.tsv (head, rows) when its channel names
     are exactly ours; the source's own statement beats our dataType-derived defaults. Returns (head, rows, n_merged)."""

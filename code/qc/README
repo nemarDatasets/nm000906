@@ -10,7 +10,7 @@ The 94 time vectors agree with the corresponding sidecar sampling rates to withi
 
 - Channels per recording: {"60": 94}; subjects 94; recordings per subject {"1": 94}.
 - Sources used {"30": 94}, detectors used {"30": 94}, S-D pairs {"30": 94}, wavelengths {"760,850": 94}.
-- Channel types: {"hbo": 2820, "hbr": 2820}; distance-based detection cannot identify short channels because physical coordinates are missing.
+- Channel types: {"hbo": 2820, "hbr": 2820}; distance-based detection cannot identify short channels because physical coordinates are missing. The zero in short_pairs is the result of that distance check. For separation classes, use short_channel in the channel tables, derived from the eight short columns in FullHemodynamicAnalysesScript.m.
 - Layout: CONSISTENT (1 layouts, main layout in 1.0 of recordings).
 - Signal: {"n_channels_total": 5640, "pct_channels_flat_gt50": 0.0, "pct_channels_nan_gt50": 0.0, "pct_channels_saturated_gt5": 0.0, "sci_median_of_recordings": null, "cardiac_frac_median_of_recordings": 0.00495988}.
 - Outliers: 0 recordings, 0 subjects (robust z beyond 3.5 on SCI, cardiac power or signal SD; >20% flat/NaN/saturated channels).

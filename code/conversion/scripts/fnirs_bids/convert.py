@@ -1395,6 +1395,9 @@ def main(argv=None):
                         side['ShortChannelCount'] = sum(str(x[h.index('short_channel')]).strip().lower() == 'true'
                                                         for x in rows)
                     bw.write_json(os.path.join(ddir, stem + '_nirs.json'), side)
+            if 'short_columns' in cfg.get('arrays', {}):
+                h, rows, side['ShortChannelCount'] = bw.mark_short_columns(h, rows, cfg['arrays']['short_columns'])
+                bw.write_json(os.path.join(ddir, stem + '_nirs.json'), side)
             if side.get('ShortChannelCount') and 'short_channel' not in h:
                 # BIDS needs a short_channel column with ShortChannelCount; the source states a count but not which
                 # channels are short: keep the count as a note instead of guessing the channels

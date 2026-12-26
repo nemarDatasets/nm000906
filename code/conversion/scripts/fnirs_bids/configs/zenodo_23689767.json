@@ -37,6 +37,7 @@
     "time_var": "DATA[{s}].t",
     "unit": "",
     "unit_source": "Unspecified. The analysis script sets a display multiplier and leaves hemoUnit empty.",
+    "short_columns": [3, 7, 10, 15, 20, 23, 27, 30],
     "channels_source": "DATA(k).HBO_raw / HB_raw columns 1..30 = the release's channel numbers (FullHemodynamicAnalysesScript.m: short=[3 7 10 15 20 23 27 30], long = the other 22)",
     "events": [
       {
