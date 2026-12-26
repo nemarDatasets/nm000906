@@ -4,7 +4,7 @@ This BIDS derivative contains 94 continuous fNIRS recordings from 94 participant
 
 ## Source
 
-Emre Yorgancıgil released the data on Zenodo under CC BY 4.0 (CC-BY-4.0). The version-specific DOI is https://doi.org/10.5281/zenodo.23689767 and the record is https://zenodo.org/records/23689767. The record has no numbered release, so the source version is its publication date, 2026-10-27. The BIDS conversion has its own release history in CHANGES.
+Emre Yorgancıgil released the data on Zenodo under CC BY 4.0 (CC-BY-4.0). The version-specific DOI is https://doi.org/10.5281/zenodo.23689767 and the record is https://zenodo.org/records/23689767. The record has no numbered release, so the source version is its publication date, 2026-10-27. CHANGES lists the BIDS release and the private revisions that preceded it. LICENSE contains the CC-BY-4.0 text from the [SPDX License List](https://github.com/spdx/license-list-data/blob/v3.27.0/text/CC-BY-4.0.txt).
 
 Zenodo classifies this record as a journal article. The four files are two MATLAB data tables, a MATLAB analysis script and an Excel results workbook. The DOI above identifies the record that distributes the recordings. The Brain Sciences article cited below describes a related protocol.
 
@@ -16,7 +16,7 @@ The converter used HBO_raw, HB_raw, t and STIM. It did not filter, resample or r
 
 ### Participant labels and recording times
 
-The numeric labels can be linked to the public MATLAB tables. They are pseudonyms. The current files contain no separate participant index. Earlier Git revisions retain an index pairing source codes with BIDS labels. The SNIRF SubjectID field carries the recording’s participant label. MeasurementDate and MeasurementTime are both set to `unknown`.
+The numeric labels can be linked to the public MATLAB tables. They are pseudonyms. The current files contain no separate participant index. Earlier Git revisions retain an index pairing source codes with BIDS labels. The SNIRF SubjectID field stores the numeric part of the BIDS label, including any leading zero. MeasurementDate and MeasurementTime are both set to `unknown`.
 
 ### Reproducing the analyses
 
