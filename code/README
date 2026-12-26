@@ -1,6 +1,6 @@
 # code/ of this NEMAR deposit
 
-- conversion/scripts/: the fnirs_bids converter based on commit 6cfe19c71b, with contact details and unrelated catalog links removed and participant codes read at runtime (the commit that wrote this tree; GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/zenodo_23689767.json when one was used).
+- conversion/scripts/ contains the fnirs_bids converter based on revision 6cfe19c71b. The local version reads numeric labels at runtime and omits unverified units. Its configuration is conversion/scripts/fnirs_bids/configs/zenodo_23689767.json.
 - conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).
 - conversion/run.sh: re-runs the conversion into a new directory (python + requirements.txt). The original files are not in this copy: first download them from https://zenodo.org/records/23689767 into sourcedata/zenodo_23689767/ at the dataset root.
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.

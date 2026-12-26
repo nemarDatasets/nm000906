@@ -1,3 +1,9 @@
+1.0.20	2026-12-26
+  - Documented the eight short-separation channel indices from the Zenodo analysis script and how to locate both chromophores in the channel tables.
+  - Clarified which processing steps apply to the released concentration changes and how the bundled converter differs from its base revision.
+  - Linked the full text for the related protocol and retained the distinction between its cohort and the deposited sample.
+  - No recordings, events or participant labels changed.
+
 1.0.19	2026-12-26
   - Removed the inferred concentration unit from all 94 SNIRF recordings and marked units as n/a for all 5,640 channel rows. Signal values, time vectors and events are unchanged.
   - Explained the display scaling in the source analysis script and updated the conversion configuration, unit checks and NeuralReport.

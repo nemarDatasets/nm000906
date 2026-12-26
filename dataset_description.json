@@ -19,7 +19,7 @@
     {
       "Name": "fnirs_bids converter",
       "Version": "6cfe19c71b",
-      "Description": "Conversion of the public release to BIDS-NIRS. The revised conversion omits unsupported concentration units and preserves the source values."
+      "Description": "BIDS-NIRS conversion based on the indicated converter revision. Local changes read participant labels from the source tables at runtime and omit unspecified concentration units."
     }
   ],
   "SourceDatasets": [
@@ -30,5 +30,5 @@
     }
   ],
   "HowToAcknowledge": "Cite Emre Yorgancıgil, Zenodo, https://doi.org/10.5281/zenodo.23689767. For the related protocol cite https://doi.org/10.3390/brainsci16090927.",
-  "Version": "1.0.19"
+  "Version": "1.0.20"
 }

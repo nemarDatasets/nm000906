@@ -6,8 +6,14 @@ copy carries a config file in the same style (config.py) and a small runner buil
     pip install mne mne-bids h5py          # optional: mne-nirs for short-channel regression
     python code/processing/fnirs_pipeline.py --config code/processing/config.py
 
-Steps per recording: read with mne_bids, raw intensity -> optical density, scalp-coupling index (channels below
-sci_threshold marked bad), TDDR motion correction, modified Beer-Lambert law (ppf), optional short-channel regression,
-band-pass l_freq..h_freq, events from events.tsv, epochs (epochs_tmin..epochs_tmax, baseline) and evoked responses.
-Outputs go to derivatives/fnirs-pipeline/ (raw *_proc-haemo_raw.fif, *_epo.fif, *_ave.fif, *_qc.json, summary.json).
-config.py lists this dataset's tasks and event types; edit it (conditions, windows, filters) for a given analysis.
+The recordings already contain HbO and HbR concentration changes. The runner
+skips optical density conversion, scalp coupling, optical density motion
+correction and the modified Beer–Lambert calculation for these inputs.
+Short-channel regression is disabled. The source script lists short channels,
+but the SNIRF files lack physical optode positions.
+
+The default pipeline filters from 0.01 to 0.5 Hz and uses available event
+annotations for epochs and condition averages. Inspect summary.json under
+derivatives/fnirs-pipeline/ for processing errors before using any outputs.
+The source concentration unit is unspecified. A unit assigned by a reader
+does not establish the physical scale of these data.

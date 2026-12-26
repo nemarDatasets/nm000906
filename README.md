@@ -24,13 +24,15 @@ The release does not specify the physical unit of HBO_raw or HB_raw. Lines 833�
 
 The analysis script cites [Machine Learning Classification of Migraine Using fNIRS During a Postural Task](https://doi.org/10.3390/brainsci16090927) for its methods. Device information in the sidecars comes from that protocol. It describes a NIRx NIRSport at 760 and 850 nm with eight sources and eight detectors, forming 22 long and eight short channels. The released tables lack physical optode pairings. The 30 source and 30 detector indices in the conversion identify columns. Positions are NaN in SNIRF and n/a in the optode tables.
 
+Lines 355–356 of FullHemodynamicAnalysesScript.m define columns 3, 7, 10, 15, 20, 23, 27 and 30 as short separation and the other 22 as long separation. This numbering applies to each chromophore separately. For example, both HbO and HbR for S3_D3 belong to the third column. The channel tables use two rows per column. Use the source and detector indices to identify these pairs, since the stored coordinates cannot distinguish separations.
+
 ## Events
 
 The task label headdown denotes the seated head-down-to-knees manoeuvre. STIM column 1 marks fast_headdown and column 2 marks slow_headdown. Each recording contains three fast and three slow holds, giving 564 events. Onsets are relative to the first sample. Each marked interval spans 157 samples, about 20.1 seconds.
 
 ## Ethics and cohort scope
 
-The related [Brain Sciences paper](https://doi.org/10.3390/brainsci16090927) reports 52 controls and 50 migraine patients. Its institutional review board statement reads:
+The related [Brain Sciences paper](https://doi.org/10.3390/brainsci16090927) reports 52 controls and 50 migraine patients. The [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13604787/) gives the following institutional review board statement.
 
 > The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023).
 
@@ -41,5 +43,7 @@ These statements concern the paper’s cohort. The analysis script loads an addi
 ## Files and reproducibility
 
 The nirs directory for each participant contains the SNIRF recording, acquisition and coordinate metadata, and channel, optode and event tables. The event dictionary is in task-headdown_events.json. See code/README for the conversion instructions and historical quality checks. The comparison in code/review/protocol/comparison.md explains how the original conversion relates to the published methods.
+
+The optional processing example starts from concentration changes and skips the optical density and Beer–Lambert steps. See code/processing/README for scale limitations.
 
 NeuralReport loaded all 94 recordings. Its quality control summary and HTML report are in derivatives/neuralreport/.
