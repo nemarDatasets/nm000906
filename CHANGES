@@ -1,3 +1,6 @@
+1.0.26	2026-12-26
+  - Explained why the 16 short series are included in the 60 recorded channels and how summing sidecar counts double counts them.
+
 1.0.25	2026-12-26
   - Added short_channel flags and ShortChannelCount to all 94 runs. The converter uses the eight short pairs defined in the Zenodo analysis script. Each pair contributes two channel rows. Refreshed NeuralReport and documented its scope.
 

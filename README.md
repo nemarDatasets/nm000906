@@ -24,7 +24,9 @@ The conversion uses the two tables as distributed. Running the original Zenodo a
 
 ## Signals and acquisition
 
-Each run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). The nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours when each sample, including the last, contributes one sampling interval.
+Each run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). Of these 60 channels, 16 are short-separation series and 44 are long-separation series. Summing all fields ending in `ChannelCount` gives 76 because it counts the 16 short series twice. Use `NIRSChannelCount` alone for the number of columns in the SNIRF signal matrix.
+
+The nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours when each sample, including the last, contributes one sampling interval.
 
 ### Reading the channel status
 
