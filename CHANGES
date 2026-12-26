@@ -1,6 +1,7 @@
 1.0.19	2026-12-26
   - Removed the inferred concentration unit from all 94 SNIRF recordings and marked units as n/a for all 5,640 channel rows. Signal values, time vectors and events are unchanged.
   - Explained the display scaling in the source analysis script and updated the conversion configuration, unit checks and NeuralReport.
+  - Replaced the original detailed validator output with aggregate validation counts for the revised conversion.
   - Disabled participant index export in the bundled conversion and enrichment scripts.
 
 1.0.18	2026-12-26
