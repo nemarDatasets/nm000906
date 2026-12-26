@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "This BIDS derivative contains 94 continuous prefrontal fNIRS recordings from 52 healthy controls and 42 migraine patients performing a seated head-down-to-knees maneuver. The data comprise changes in oxygenated and deoxygenated haemoglobin concentration across 30 channels (22 long and 8 short separation), with fast and slow head-down events. It was converted to SNIRF/BIDS from MATLAB tables deposited on Zenodo, and the work investigates whether a single prefrontal deoxyhemoglobin measure can separate migraine patients from controls.",
-  "methods_description": "Recordings were made with a NIRx NIRSport (760 and 850 nm; 8 sources, 8 detectors) at a nominal 7.8125 Hz. Each participant performed three fast and three slow seated head-down-to-knees holds of about 20 seconds each. Concentration-change arrays (HbO and HbR) and stimulus markers were converted to SNIRF without filtering or resampling.",
+  "description": "A BIDS derivative of 94 continuous prefrontal fNIRS recordings (52 healthy controls and 42 migraine patients) acquired during a seated head-down-to-knees manoeuvre. The data consist of changes in oxygenated and deoxygenated haemoglobin concentration across 30 channels, with fast and slow head-down events. The dataset supports separating migraine patients from healthy controls using prefrontal deoxyhemoglobin responses.",
+  "methods_description": "Recordings were converted from two MATLAB tables to SNIRF. Each has 60 series (30 HbO and 30 HbR) at about 7.81 Hz. Three fast and three slow head-down holds of about 20 s were marked per participant. According to the related protocol, the device was a NIRx NIRSport with 760 and 850 nm wavelengths, 8 sources and 8 detectors, giving 22 long and 8 short channels.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -26,23 +26,16 @@
       "term": "migraine"
     },
     {
-      "term": "deoxyhemoglobin"
+      "term": "prefrontal cortex"
     },
     {
-      "term": "prefrontal cortex"
+      "term": "deoxyhemoglobin"
     },
     {
       "term": "head-down maneuver"
     },
     {
-      "term": "Migraine Disorders",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "classification"
     }
   ],
   "related_identifiers": [
@@ -86,5 +79,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "27d163677c4d1ecb01205d392b04afd041f706c403ab96fa5a301487173f280a"
+  "source_hash": "1c3650e1baece202c0c4291cad4ce93fb72ad5e2605fb57e0168431d8ee3166d"
 }
