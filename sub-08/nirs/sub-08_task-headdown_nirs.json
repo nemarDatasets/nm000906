@@ -9,5 +9,6 @@
   "Manufacturer": "NIRx",
   "ManufacturersModelName": "NIRSport",
   "NIRSPlacementScheme": "Prefrontal and premotor regions in the related published protocol. Exact optode positions are unavailable.",
-  "SNIRFContainerNotes": "Source and detector indices are signal column numbers. Unknown positions are NaN. Device metadata follow the related protocol (doi:10.3390/brainsci16090927)."
+  "SNIRFContainerNotes": "Source and detector indices are signal column numbers. Unknown positions are NaN. Device metadata follow the related protocol (doi:10.3390/brainsci16090927).",
+  "TaskDescription": "Seated head-down-to-knees manoeuvre with three fast and three slow holds per run. The event intervals mark the holds in the source STIM array."
 }

@@ -528,16 +528,11 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     ft = files_tree or tree              # BIDS files of the current main (another lane's corrected tree when given)
     cd = conv_dir or f'{W}/conv'
     ctokens = set(tokens) | (set(read_tokens(os.path.dirname(cd))) if conv_dir else set())   # our own texts
-    # source participant codes that the conversion replaced by another label (source_index.tsv) never appear outside
-    # sourcedata/ (converter rule 4, 5 Nov: the mapping only in sourcedata context)
-    for smp in {f'{cd}/source_index.tsv', f'{W}/conv/source_index.tsv'}:
-        try:
-            for r in csv.DictReader(open(smp, encoding='utf-8'), delimiter='\t'):
-                sc, lb = (r.get('source_code') or '').strip(), (r.get('bids_label') or '').strip()
-                if len(sc) >= 3 and sc.lower() != lb.lower():
-                    ctokens.add(sc.lower())
-        except (OSError, csv.Error):
-            pass
+    # Never read or redistribute a legacy participant index.
+    for folder in {cd, f'{W}/conv'}:
+        for legacy in ('source_index.tsv', 'subject_map.tsv'):
+            if os.path.lexists(os.path.join(folder, legacy)):
+                raise ValueError('Use a fresh conversion directory without a participant index')
     ctokens = sorted(ctokens)
     summary = json.load(open(os.path.join(ft, 'code', 'summary.json')))
     conv_commit = summary.get('converter_commit')

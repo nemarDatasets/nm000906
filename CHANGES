@@ -1,3 +1,9 @@
+1.0.22	2026-12-26
+  - Documented participant label linkage, the index retained in earlier revisions and the unknown acquisition dates and times. Clarified the index history in the entries for 1.0.16 and 1.0.17.
+  - Added the seated manoeuvre and hold counts to all 94 NIRS sidecars and the conversion configuration.
+  - Restricted the converter to the two expected tables and their cohort sizes. Removed external participant lookup and made the enrichment script reject legacy indexes.
+  - Clarified duration calculation and cited the consent statement in the related protocol. Recordings, participant labels and events are unchanged.
+
 1.0.21	2026-12-26
   - Clarified why the Zenodo record classified as a journal article is the source of the two MATLAB data tables. Distinguished the files needed for conversion from those used in the original analysis.
   - Explained how the converter assigns channel status and why the undocumented BAD flags in 58 recordings are excluded.
@@ -25,7 +31,7 @@
   - No recording or event samples changed.
 
 1.0.17	2026-12-26
-  - On 2026-12-25 the original source directory was removed from the repository.
+  - On 2026-12-25 the original source directory and its participant index were removed from the current tree. Earlier commits retain both.
   - EthicsApprovals and a new README Ethics section quote the approval and consent statements of the associated paper.
   - README, code/README, code/conversion/run.sh and GeneratedBy no longer point to source files that are not in this copy; README lists which Zenodo files were converted.
   - SourceDatasets Version set to the Zenodo publication date (2026-10-27), because the record states no version number.
@@ -34,7 +40,7 @@
   - No recording, channel or event file changed.
 
 1.0.16	2026-12-20
-  - Renamed the former source index before its subsequent removal.
+  - Renamed the participant mapping table to a source index. The same mapping remained in that release.
   - Aligned dataset Name and README H1 verbatim with upstream Zenodo title (removing non-upstream '(fNIRS)' suffix) and pinned SourceDatasets[0].Version to '2026'.
   - Stated per-recording BIDS channel count (60 channels per recording: 30 HbO + 30 HbR at 7.81 Hz across 94 participants and 94 recordings) and added Directory layout in README.
   - Replaced LICENSE with byte-exact official NEMAR CC-BY-4.0 legal text, reconciled the former source directory inventory notes, and scrubbed workstation paths and contact e-mails across code/.

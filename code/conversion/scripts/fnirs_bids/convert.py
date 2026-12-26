@@ -175,26 +175,6 @@ def _copy_prefix(vpath, cfg):
     return None
 
 
-_SMAP = {}
-
-
-def _subject_map(cfg):
-    """cfg subject_map_file: TSV (source virtual path or inner path <TAB> subject code), kept by the depositor outside
-    the repository (mode 600). Empty dict when not configured."""
-    fn = cfg.get('subject_map_file')
-    if not fn:
-        return {}
-    if fn not in _SMAP:
-        m = {}
-        with open(fn, encoding='utf-8') as f:
-            for line in f:
-                if line.strip() and not line.startswith('#'):
-                    k, v = line.rstrip('\n').split('\t')[:2]
-                    m[k] = v
-        _SMAP[fn] = m
-    return _SMAP[fn]
-
-
 def task_from_conditions(rec, cfg):
     """cfg task_from_conditions {task: [[code, ...], ...]}: the task whose listed marker set equals the census marker
     set of the recording (exact set match), else None."""
@@ -236,16 +216,6 @@ def entities(vpath, cfg, census_subject):
             if re.search(rx, p):
                 ent[ek] = lab_
                 break
-    smap = _subject_map(cfg)
-    if smap:
-        # depositor-kept private map (source path -> subject code; file outside the repository, never deposited):
-        # one person recorded under several folder names, or study numbers matched by content in a review
-        hit = smap.get(vpath) or smap.get(inner_path(vpath))
-        if hit is not None:
-            ent['sub'] = hit
-            ent['_sub_rule'] = 'map'
-            parts_ = [x for x in p.split('/')[:-1] if x]
-            ent['_map_tokens'] = parts_[-2:] + [os.path.splitext(os.path.basename(p))[0]]
     if cfg.get('subject_label'):
         # one participant for the whole release (stated in the config with evidence)
         ent['sub'] = str(cfg['subject_label'])
@@ -1031,15 +1001,23 @@ def main(argv=None):
     cfg = json.load(open(a.config)) if a.config and os.path.exists(a.config) else {}
     # Read the release's numeric codes at runtime. Never store a row-to-label table.
     expand = cfg.get('expand', {})
-    if expand.get('label_field') and a.id == 'zenodo_23689767':
+    if a.id == 'zenodo_23689767':
+        if expand.get('label_field') != 'name' or cfg.get('subject_map_file'):
+            raise ValueError('This conversion requires participant codes from DATA.name')
         from scipy.io import loadmat
         seen = set()
         rules = {}
-        for rec in load_measure(plan['cid'])['recordings']:
+        expected = {'Rawdata_HC.mat': 52, 'Rawdata_MP.mat': 42}
+        inputs = load_measure(plan['cid'])['recordings']
+        if sorted(rec['path'] for rec in inputs) != sorted(expected):
+            raise ValueError('Expected exactly the two deposited MATLAB tables')
+        for rec in inputs:
             filename = rec['path']
             data = loadmat(os.path.join(plan['local_path'], filename),
                            variable_names=['DATA'], simplify_cells=True)['DATA']
-            labels = [str(row[expand['label_field']]).strip().rstrip('_') for row in data]
+            if len(data) != expected[filename]:
+                raise ValueError('Unexpected participant count in ' + filename)
+            labels = [str(row[expand['label_field']]).strip().removesuffix('_') for row in data]
             if any(not re.fullmatch(r'[0-9]+', label) for label in labels):
                 raise ValueError('Expected numeric participant codes')
             seen.update(labels)
@@ -1177,8 +1155,7 @@ def main(argv=None):
         acq = bw.slug(e['acq']) if e.get('acq') else None
         run = int(e['run']) if e.get('run', '').isdigit() else None
         planned.append({'rec': r, 'sub': sub, 'ses': ses, 'task': task, 'acq': acq, 'run': run,
-                        'sub_rule': e.get('_sub_rule'), '_cand': e.get('_cand'), '_raw_sub': e['sub'],
-                        '_map_tokens': e.get('_map_tokens')})
+                        'sub_rule': e.get('_sub_rule'), '_cand': e.get('_cand'), '_raw_sub': e['sub']})
     # recordings without a BIDS/census subject: pick the grouping (folder, first stem token, stem) whose number of
     # distinct subjects is closest to the census measured participant count (ties -> folder), or cfg subject_from
     cands = [p for p in planned if p['sub_rule'] == 'folder']
@@ -1205,10 +1182,6 @@ def main(argv=None):
             p['sub'] = lab(raw, bids=p['sub_rule'] == 'bids')
             if p['sub_rule'] == 'folder':
                 p['sub_rule'] = 'auto:' + choice
-    for p in planned:
-        for tk in p.get('_map_tokens') or []:
-            if not SAFE_LABEL.match(bw.slug(tk, 'x')):
-                lab.add_tokens(tk)     # folder/file names of mapped recordings stay out of the tree (privacy gate)
     if cfg.get('task_from_conditions'):
         nomatch = sum(1 for p in planned if task_from_conditions(p['rec'], cfg) is None)
         if nomatch:

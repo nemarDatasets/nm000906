@@ -84,5 +84,8 @@
     760.0,
     850.0
   ],
-  "wavelengths_evidence": "Related protocol, doi:10.3390/brainsci16090927, Section 2.2"
+  "wavelengths_evidence": "Related protocol, doi:10.3390/brainsci16090927, Section 2.2",
+  "sidecar_extra": {
+    "TaskDescription": "Seated head-down-to-knees manoeuvre with three fast and three slow holds per run. The event intervals mark the holds in the source STIM array."
+  }
 }

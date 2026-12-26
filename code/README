@@ -2,7 +2,7 @@
 
 - conversion/scripts/ contains the fnirs_bids converter based on revision 6cfe19c71b. The local version reads numeric labels at runtime and omits unverified units. Its configuration is conversion/scripts/fnirs_bids/configs/zenodo_23689767.json.
 - conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).
-- conversion/run.sh: re-runs the conversion into a new directory (python + requirements.txt). The original files are not in this copy: first download them from https://zenodo.org/records/23689767 into sourcedata/zenodo_23689767/ at the dataset root.
+- conversion/run.sh: re-runs the conversion into a new directory (python + requirements.txt). The original files are not in this copy: use a separate working copy and place Rawdata_HC.mat and Rawdata_MP.mat from https://zenodo.org/records/23689767 in sourcedata/zenodo_23689767/ under its root. Keep the inputs and generated working files outside the release.
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
 - review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
 - qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv); see qc/README.
@@ -10,3 +10,5 @@
 - summary.json: conversion summary written by the converter.
 
 The reproduction script reads the two input table names from conversion/inputs/recordings.json. Review files document earlier conversion runs. The protocol comparison in review/ distinguishes the published study from the deposited sample.
+
+The converter checks the two input names, the cohort sizes (52 controls and 42 migraine patients) and the uniqueness of all 94 numeric labels before conversion. It reads labels directly from DATA.name. No separate participant index is needed. The pipeline directory preserves earlier tooling for reference. Its enrichment step is outside the reproduction workflow.

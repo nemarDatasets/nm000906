@@ -14,13 +14,17 @@ The two source tables account for all 94 recordings. Rawdata_HC.mat contains 52 
 
 The converter used HBO_raw, HB_raw, t and STIM. It did not filter, resample or rescale these arrays. The other processed series, decimated event indices and BAD flags were excluded. The four original files remain on Zenodo, including FullHemodynamicAnalysesScript.m and All results.xlsx, which contain analysis code and results outside the scope of this conversion.
 
+### Participant labels and recording times
+
+The numeric labels can be linked to the public MATLAB tables. They are pseudonyms. The current files contain no separate participant index. Earlier Git revisions retain an index pairing source codes with BIDS labels. The SNIRF SubjectID field carries the recording’s participant label. MeasurementDate and MeasurementTime are both set to `unknown`.
+
 ### Reproducing the analyses
 
 The conversion uses the two tables as distributed. Running the original Zenodo analysis script requires additional inputs. Lines 320–336 load KontrolTilt.mat, MigrenTilt.mat and EkMigrenTilt.mat, and lines 562–564 read Deney_formu_standardised.xlsx. None of these filenames appears in the four-file inventory. The two distributed tables suffice for the BIDS conversion. They do not establish how the authors assembled the full analysis cohort.
 
 ## Signals and acquisition
 
-Each run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). The nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours.
+Each run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). The nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours when each sample, including the last, contributes one sampling interval.
 
 ### Reading the channel status
 
@@ -48,7 +52,7 @@ The related [Brain Sciences paper](https://doi.org/10.3390/brainsci16090927) rep
 
 > The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023).
 
-The paper also states “Informed consent was obtained from all subjects involved in the study.”
+Section 2.1 states “Each subject provided informed consent before enrolment.” The Informed Consent Statement adds “Informed consent was obtained from all subjects involved in the study.”
 
 The approval and consent statements describe the 102 participants in the article. The article lists cohort characteristics and analysis code as supplementary materials. The Zenodo record supplies signals for 52 controls and 42 migraine patients. The matching control count and the script’s reference to the published methods do not establish which individuals took part in both studies. The quotations therefore apply only to the published cohort.
 

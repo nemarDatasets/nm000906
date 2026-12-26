@@ -18,8 +18,7 @@
     },
     {
       "Name": "fnirs_bids converter",
-      "Version": "6cfe19c71b",
-      "Description": "The converter reads the numeric part of DATA.name and interleaves HBO_raw and HB_raw by channel. It preserves the source time vectors, derives events from STIM and leaves concentration units unspecified."
+      "Description": "The bundled converter is based on revision 6cfe19c71b. It reads the numeric part of DATA.name and interleaves HBO_raw and HB_raw by channel. It preserves the source time vectors, derives events from STIM and leaves concentration units unspecified."
     }
   ],
   "SourceDatasets": [
@@ -30,5 +29,5 @@
     }
   ],
   "HowToAcknowledge": "Cite Emre Yorgancıgil, Zenodo, https://doi.org/10.5281/zenodo.23689767. For the related protocol cite https://doi.org/10.3390/brainsci16090927.",
-  "Version": "1.0.21"
+  "Version": "1.0.22"
 }
