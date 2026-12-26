@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "This BIDS derivative contains 94 continuous fNIRS recordings from 52 healthy controls and 42 migraine patients performing a seated head-down-to-knees manoeuvre. The recordings hold concentration changes in oxygenated and deoxygenated haemoglobin over 60 channels (30 HbO, 30 HbR) sampled at about 7.81 Hz, with fast and slow head-down events. The data were converted to BIDS-NIRS (SNIRF) from a public Zenodo release, with the original values preserved.",
-  "methods_description": "Data were recorded with a NIRx NIRSport at 760 and 850 nm, using eight sources and eight detectors to form 22 long and eight short channels. Each participant performed three fast and three slow seated head-down-to-knees holds, each lasting about 20 seconds. The source HbO and HbR arrays and their time vectors were converted to SNIRF without filtering, resampling or rescaling.",
+  "description": "This BIDS derivative provides 94 continuous fNIRS recordings from 52 healthy controls and 42 migraine patients performing a seated head-down-to-knees maneuver. The data contain concentration changes in oxygenated and deoxygenated haemoglobin across 60 channels (30 HbO and 30 HbR) recorded with a NIRx NIRSport. Each recording includes three fast and three slow head-down events. The data were converted from the released MATLAB tables to SNIRF and are intended to support migraine classification from prefrontal haemodynamics. The physical unit of the concentration values is not specified in the source, so values retain their original scale and should not be used for absolute concentration comparisons. The related paper reports 52 controls and 50 migraine patients, so its cohort may not exactly match the deposited recordings.",
+  "methods_description": "Recordings were acquired with a NIRx NIRSport at 760 and 850 nm using eight sources and eight detectors, forming 22 long and eight short channels, at a sampling rate of about 7.81 Hz. Participants performed a seated head-down-to-knees task with three fast and three slow holds of about 20 seconds each. The HBO_raw, HB_raw, time and stimulus arrays were converted to SNIRF without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -23,16 +23,27 @@
       "term": "fNIRS"
     },
     {
-      "term": "migraine"
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH"
     },
     {
-      "term": "prefrontal cortex"
+      "term": "Prefrontal Cortex",
+      "subject_scheme": "MeSH"
     },
     {
-      "term": "deoxyhemoglobin"
+      "term": "Hemoglobins",
+      "subject_scheme": "MeSH"
     },
     {
-      "term": "head-down postural task"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "Hemodynamics",
+      "subject_scheme": "MeSH"
+    },
+    {
+      "term": "head-down-to-knees maneuver"
     },
     {
       "term": "SNIRF"
@@ -66,7 +77,7 @@
     "nirs"
   ],
   "sizes": [
-    "286 MB (192 files)"
+    "312 MB (210 files)"
   ],
   "formats": [
     ".html",
@@ -79,5 +90,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "70e37192debe336a5485a91b10645bb5401c590d49e3c9156cf83eed61e3b580"
+  "source_hash": "a3cf116df1ecc51d3665399f12598601b58d62d7187de36cb6850ecbc658a8fc"
 }
