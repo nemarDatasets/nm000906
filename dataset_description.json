@@ -14,12 +14,12 @@
   "GeneratedBy": [
     {
       "Name": "Depositor processing (as released)",
-      "Description": "The source MATLAB arrays contain concentration changes in oxygenated and deoxygenated haemoglobin. The conversion preserves the released HBO_raw and HB_raw samples and their time vectors."
+      "Description": "Zenodo classifies the record as a journal article. Its four files provide the study data, MATLAB analysis script and results workbook. The two MATLAB data tables are the source of this conversion. The tables contain changes in oxygenated and deoxygenated haemoglobin concentration."
     },
     {
       "Name": "fnirs_bids converter",
       "Version": "6cfe19c71b",
-      "Description": "BIDS-NIRS conversion based on the indicated converter revision. Local changes read participant labels from the source tables at runtime and omit unspecified concentration units."
+      "Description": "The converter reads the numeric part of DATA.name and interleaves HBO_raw and HB_raw by channel. It preserves the source time vectors, derives events from STIM and leaves concentration units unspecified."
     }
   ],
   "SourceDatasets": [
@@ -30,5 +30,5 @@
     }
   ],
   "HowToAcknowledge": "Cite Emre Yorgancıgil, Zenodo, https://doi.org/10.5281/zenodo.23689767. For the related protocol cite https://doi.org/10.3390/brainsci16090927.",
-  "Version": "1.0.20"
+  "Version": "1.0.21"
 }

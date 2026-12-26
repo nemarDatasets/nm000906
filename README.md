@@ -6,15 +6,27 @@ This BIDS derivative contains 94 continuous fNIRS recordings from 94 participant
 
 Emre Yorgancıgil released the data on Zenodo under CC BY 4.0 (CC-BY-4.0). The version-specific DOI is https://doi.org/10.5281/zenodo.23689767 and the record is https://zenodo.org/records/23689767. The record has no numbered release, so the source version is its publication date, 2026-10-27. The BIDS conversion has its own release history in CHANGES.
 
+Zenodo classifies this record as a journal article. The four files are two MATLAB data tables, a MATLAB analysis script and an Excel results workbook. The DOI above identifies the record that distributes the recordings. The Brain Sciences article cited below describes a related protocol.
+
 ## Scope and participants
 
-The two source tables account for all 94 recordings. Rawdata_HC.mat contains 52 healthy controls (HC) and Rawdata_MP.mat contains 42 migraine patients (MP). Each participant has one SNIRF file. The numeric labels come from the public DATA.name field. The group column in participants.tsv indicates the source group.
+The two source tables account for all 94 recordings. Rawdata_HC.mat contains 52 healthy controls (HC) and Rawdata_MP.mat contains 42 migraine patients (MP). Each participant has one SNIRF file. The converter uses the numeric part of DATA.name and drops a trailing underscore where present. The group column in participants.tsv indicates the source group.
 
 The converter used HBO_raw, HB_raw, t and STIM. It did not filter, resample or rescale these arrays. The other processed series, decimated event indices and BAD flags were excluded. The four original files remain on Zenodo, including FullHemodynamicAnalysesScript.m and All results.xlsx, which contain analysis code and results outside the scope of this conversion.
+
+### Reproducing the analyses
+
+The conversion uses the two tables as distributed. Running the original Zenodo analysis script requires additional inputs. Lines 320–336 load KontrolTilt.mat, MigrenTilt.mat and EkMigrenTilt.mat, and lines 562–564 read Deney_formu_standardised.xlsx. None of these filenames appears in the four-file inventory. The two distributed tables suffice for the BIDS conversion. They do not establish how the authors assembled the full analysis cohort.
 
 ## Signals and acquisition
 
 Each run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). The nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours.
+
+### Reading the channel status
+
+The converter interleaves HbO and HbR for each of the 30 columns. It marks a channel bad only if every sample is NaN. All 5,640 series contain finite values, so every status is `good`. This check does not assess signal quality.
+
+The source tables also contain a 30 × 2 array named BAD for each participant. At least one entry is nonzero for 30 controls and 28 migraine patients. The release does not define the two columns or how the flags apply to the concentration series. The channel tables omit these flags. Consult the original arrays before choosing channel exclusion criteria.
 
 ### Concentration scale
 
@@ -38,7 +50,7 @@ The related [Brain Sciences paper](https://doi.org/10.3390/brainsci16090927) rep
 
 The paper also states “Informed consent was obtained from all subjects involved in the study.”
 
-These statements concern the paper’s cohort. The analysis script loads an additional migraine file, EkMigrenTilt.mat, outside the four-file release. The extent of overlap between the paper’s participants and the 94 deposited recordings is unconfirmed.
+The approval and consent statements describe the 102 participants in the article. The article lists cohort characteristics and analysis code as supplementary materials. The Zenodo record supplies signals for 52 controls and 42 migraine patients. The matching control count and the script’s reference to the published methods do not establish which individuals took part in both studies. The quotations therefore apply only to the published cohort.
 
 ## Files and reproducibility
 

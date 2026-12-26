@@ -1,3 +1,9 @@
+1.0.21	2026-12-26
+  - Clarified why the Zenodo record classified as a journal article is the source of the two MATLAB data tables. Distinguished the files needed for conversion from those used in the original analysis.
+  - Explained how the converter assigns channel status and why the undocumented BAD flags in 58 recordings are excluded.
+  - Distinguished the 94 deposited recordings from the 102 participants covered by the related paper’s approval and consent statements.
+  - Updated the conversion description. Recordings, events, channel tables and participant labels are unchanged.
+
 1.0.20	2026-12-26
   - Documented the eight short-separation channel indices from the Zenodo analysis script and how to locate both chromophores in the channel tables.
   - Clarified which processing steps apply to the released concentration changes and how the bundled converter differs from its base revision.
