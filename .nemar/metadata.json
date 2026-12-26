@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "This BIDS derivative provides 94 continuous prefrontal fNIRS recordings (52 healthy controls and 42 migraine patients) acquired during a seated head-down-to-knees manoeuvre. The recordings contain changes in oxygenated and deoxygenated haemoglobin concentration across 30 channels, including short-separation channels, with fast and slow head-down events. The data were converted from MATLAB tables deposited on Zenodo and relate to a study on classifying migraine using fNIRS during a postural task.",
-  "methods_description": "fNIRS recordings were acquired with a NIRx NIRSport at 760 and 850 nm using eight sources and eight detectors (22 long and eight short channels) at about 7.81 Hz. Participants performed three fast and three slow seated head-down-to-knees holds of about 20 seconds each. HbO and HbR concentration-change arrays from the source tables were converted to SNIRF without filtering or resampling.",
+  "description": "This BIDS derivative provides 94 continuous prefrontal fNIRS recordings from 52 healthy controls and 42 migraine patients performing a seated head-down-to-knees manoeuvre. The data consist of changes in oxygenated and deoxygenated haemoglobin concentration across 30 HbO and 30 HbR channels, including short-separation channels. Events mark three fast and three slow head-down holds per participant. The data support research on separating migraine patients from healthy controls using prefrontal deoxyhemoglobin measures.",
+  "methods_description": "Recordings were made with a NIRx NIRSport at 760 and 850 nm using eight sources and eight detectors, forming 22 long and eight short channels, at a nominal rate of 7.8125 Hz. Participants performed a seated head-down-to-knees task with three fast and three slow holds of about 20 seconds each. Concentration-change tables from MATLAB files were converted to SNIRF without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -23,10 +23,14 @@
       "term": "fNIRS"
     },
     {
-      "term": "migraine"
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
     },
     {
-      "term": "hemoglobin"
+      "term": "Hemoglobins",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
     },
     {
       "term": "prefrontal cortex"
@@ -35,7 +39,7 @@
       "term": "head-down-to-knees maneuver"
     },
     {
-      "term": "classification"
+      "term": "deoxyhemoglobin"
     }
   ],
   "related_identifiers": [
@@ -79,5 +83,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "3a881a9e6b5744692502782a8631b1641378fe4cb94a2d4991fae10ef7a4317f"
+  "source_hash": "23b7b6c4c6387efdbd4a91ce4aeba4c9714b6e6791fd19bb42427cad173c3a45"
 }
