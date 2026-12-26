@@ -1029,6 +1029,24 @@ def main(argv=None):
     plan = load_plan(a.id)
     row = load_row(plan['cid'])
     cfg = json.load(open(a.config)) if a.config and os.path.exists(a.config) else {}
+    # Read the release's numeric codes at runtime. Never store a row-to-label table.
+    expand = cfg.get('expand', {})
+    if expand.get('label_field') and a.id == 'zenodo_23689767':
+        from scipy.io import loadmat
+        seen = set()
+        rules = {}
+        for rec in load_measure(plan['cid'])['recordings']:
+            filename = rec['path']
+            data = loadmat(os.path.join(plan['local_path'], filename),
+                           variable_names=['DATA'], simplify_cells=True)['DATA']
+            labels = [str(row[expand['label_field']]).strip().rstrip('_') for row in data]
+            if any(not re.fullmatch(r'[0-9]+', label) for label in labels):
+                raise ValueError('Expected numeric participant codes')
+            seen.update(labels)
+            rules[re.escape(filename) + '$'] = {'axis': 's', 'labels': labels}
+        if len(seen) != cfg['subjects_expected'] or len(seen) != sum(len(r['labels']) for r in rules.values()):
+            raise ValueError('Missing or duplicate participant code')
+        expand['sub_labels_by_regex'] = rules
     facts_mod.merge_file(cfg, a.id)
     facts_mod.apply_config(cfg)   # facts block (lane facts): wavelengths with provenance; validates every fact
     row = apply_row_override(row, cfg)

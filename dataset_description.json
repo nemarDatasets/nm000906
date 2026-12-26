@@ -14,12 +14,11 @@
   "GeneratedBy": [
     {
       "Name": "Depositor processing (as released)",
-      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (https://doi.org/10.3390/brainsci16090927) says: \"The OD data were then converted into concentration changes of oxyhemoglobin (HbO) and deoxyhemoglobin (Hb) chromophores with the modified Beer–Lambert law [30], as already implemented in Homer2 scripts.\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, see dataset README for details. Source format as read by the converter: signal tables."
+      "Description": "The source MATLAB arrays contain concentration changes in oxygenated and deoxygenated haemoglobin. The conversion preserves the released HBO_raw and HB_raw samples and their time vectors."
     },
     {
       "Name": "fnirs_bids converter",
       "Version": "6cfe19c71b",
-      "CodeURL": "https://github.com/nemarDatasets/nm000906/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"
     }
   ],
@@ -30,9 +29,6 @@
       "Version": "2026-10-27"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/brainsci16090927).",
-  "EthicsApprovals": [
-    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023)."
-  ],
-  "Version": "1.0.17"
+  "HowToAcknowledge": "Cite Emre Yorgancıgil, Zenodo, https://doi.org/10.5281/zenodo.23689767. For the related protocol cite https://doi.org/10.3390/brainsci16090927.",
+  "Version": "1.0.18"
 }

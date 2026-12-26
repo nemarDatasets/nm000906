@@ -251,9 +251,9 @@ def write_snirf(rec: Recording, path, subject_id: str, date: str = 'unknown', ti
             p.create_dataset('source' + key, data=np.asarray(rec.source_pos, dtype=np.float64))
             p.create_dataset('detector' + key, data=np.asarray(rec.detector_pos, dtype=np.float64))
         else:
-            # SNIRF requires a position array; zeros mark "not known" and are documented in README/optodes.tsv (n/a)
-            p.create_dataset('sourcePos3D', data=np.zeros((rec.n_sources, 3)))
-            p.create_dataset('detectorPos3D', data=np.zeros((rec.n_detectors, 3)))
+            # SNIRF requires a position array; NaNs mark "not known" and are documented in README/optodes.tsv (n/a)
+            p.create_dataset('sourcePos3D', data=np.full((rec.n_sources, 3), np.nan))
+            p.create_dataset('detectorPos3D', data=np.full((rec.n_detectors, 3), np.nan))
         if rec.source_labels:
             p.create_dataset('sourceLabels', data=np.array(rec.source_labels, dtype=object), dtype=STR)
         if rec.detector_labels:

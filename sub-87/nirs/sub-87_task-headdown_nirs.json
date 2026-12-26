@@ -8,6 +8,6 @@
   "RecordingType": "continuous",
   "Manufacturer": "NIRx",
   "ManufacturersModelName": "NIRSport",
-  "NIRSPlacementScheme": "montage relative to the 10-5 system, over prefrontal cortex, premotor cortex (see README)",
-  "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered."
+  "NIRSPlacementScheme": "Prefrontal and premotor regions in the related published protocol. Exact optode positions are unavailable.",
+  "SNIRFContainerNotes": "Source and detector indices are signal column numbers. Unknown positions are NaN. Device metadata follow the related protocol (doi:10.3390/brainsci16090927)."
 }

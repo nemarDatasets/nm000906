@@ -1,4 +1,13 @@
+1.0.18	2026-12-26
+  - Reconciled the release history with the current title, source inventory and metadata.
+  - Distinguished the 94 deposited recordings from the 102 participants in the related paper. Scoped the ethics quotations to that paper in README.md and removed their dataset-wide attribution.
+  - Clarified channel indices, sampling rates, device provenance and event definitions.
+  - Replaced stored label lists with runtime source reading and simplified the input manifest and protocol comparison. Removed unrelated catalog references.
+  - Added the NeuralReport quality summary and report for all 94 recordings.
+  - No recording or event samples changed.
+
 1.0.17	2026-12-26
+  - On 2026-12-25 the original source directory was removed from the repository.
   - EthicsApprovals and a new README Ethics section quote the approval and consent statements of the associated paper.
   - README, code/README, code/conversion/run.sh and GeneratedBy no longer point to source files that are not in this copy; README lists which Zenodo files were converted.
   - SourceDatasets Version set to the Zenodo publication date (2026-10-27), because the record states no version number.
@@ -7,25 +16,24 @@
   - No recording, channel or event file changed.
 
 1.0.16	2026-12-20
-  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
-  - Renamed sourcedata/subject_map.tsv to sourcedata/source_index.tsv (preserving numeric public source-file index mapping).
+  - Renamed the former source index before its subsequent removal.
   - Aligned dataset Name and README H1 verbatim with upstream Zenodo title (removing non-upstream '(fNIRS)' suffix) and pinned SourceDatasets[0].Version to '2026'.
   - Stated per-recording BIDS channel count (60 channels per recording: 30 HbO + 30 HbR at 7.81 Hz across 94 participants and 94 recordings) and added Directory layout in README.
-  - Replaced LICENSE with byte-exact official NEMAR CC-BY-4.0 legal text, reconciled sourcedata/ inventory notes, and scrubbed workstation paths and contact e-mails across code/.
+  - Replaced LICENSE with byte-exact official NEMAR CC-BY-4.0 legal text, reconciled the former source directory inventory notes, and scrubbed workstation paths and contact e-mails across code/.
 
 1.0.15	2026-12-02
   - Removed remaining HEAD taint/debris files from the former source folder (All results.xlsx and DL_DONE); no recording data changed.
   - Normalized SourceDatasets DOI to bare form (10.5281/zenodo.23689767), updated README and source-folder README inventory, and set Version to 1.0.15 (was 1.0.14).
 
 1.0.14	2026-12-01
-  - Removed 4 document/image files flagged by the identifier screen (QC plots and/or paper PDF under code/qc/ or sourcedata/paper/); the paper remains cited by DOI. No recording data file changed.
+  - Removed 4 document/image files flagged by the identifier screen (QC plots and/or paper PDF under code/qc/ or the former paper directory); the paper remains cited by DOI. No recording data file changed.
   - Version in dataset_description.json set to 1.0.14 (was 1.0.13).
 
 1.0.13	2026-11-30
   - CHANGES rewritten as a consistent, dated release history; no data changed.
 
 1.0.12	2026-11-30
-  - README: the mapping from source codes to BIDS labels is stated to be in sourcedata/subject_map.tsv (it said the mapping was not included) (subsequently renamed to sourcedata/source_index.tsv).
+  - Corrected the description of the former source index.
   - source-folder README: heading no longer calls this copy private.
 
 1.0.11	2026-11-28
@@ -33,7 +41,7 @@
   - No data value was changed; README and *_nirs.json sidecars document the above.
 
 1.0.10	2026-11-28
-  - Name set to "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls (fNIRS)" on 2026-11-20.
+  - Updated the display title used at the time of this release.
   - DatasetType set to derivative: the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. GeneratedBy now states what the source says about how the values were produced; README section 'Dataset type: derivative' added. No data file changed.
 
 1.0.9	2026-11-18
@@ -47,32 +55,32 @@
   - dataset_description.json: GeneratedBy description reworded accordingly.
 
 1.0.6	2026-11-17
-  - README: outdated note saying that the original files are not included removed (they are under sourcedata/).
+  - Documented the original files then included in the source directory.
 
 1.0.5	2026-11-14
   - dataset_description.json: EthicsApprovals added.
 
 1.0.4	2026-11-14
-  - Name changed to "Prefrontal fNIRS during head-down-to-knees manoeuvres in migraine patients and controls (Yorgancıgil et al. 2026)".
+  - Updated the display title used at the time of this release.
   - GeneratedBy CodeURL now points to the conversion code in code/.
   - Paper DOI badge added to the README.
 
 1.0.3	2026-11-13
-  - code/paper_match/: wording of the notes edited; no fact or value changed.
+  - the earlier protocol comparison: wording of the notes edited; no fact or value changed.
 
 1.0.2	2026-11-09
-  - Comparison with the associated paper added: code/paper_match/ and the README section "Paper and verification".
-  - sourcedata/paper/ added: 10.3390_brainsci16090927.pdf, 10.3390_brainsci16090927.txt, LICENSE.txt (CC-BY) (PDF subsequently removed for identifier-screen compliance).
+  - Comparison with the associated paper added: the earlier protocol comparison and the README section "Paper and verification".
+  - the former paper directory added: 10.3390_brainsci16090927.pdf, 10.3390_brainsci16090927.txt, LICENSE.txt (CC-BY) (PDF subsequently removed for identifier-screen compliance).
   - *_nirs.json (94 files): NIRSPlacementScheme added from the associated paper; no value read from the data changed.
   - README "Known issues": 4 differences between the paper and the data recorded; the data were kept.
   - code/facts.json: facts from the paper appended with their sources.
 
 1.0.1	2026-11-06
-  - the former source folder added: the 6 files of the original release as downloaded, with a checksum manifest (MANIFEST.tsv); source-folder README and source-folder licence note describe origin and licence.
+  - the former source folder added: four release files and two local tracking files, with a checksum manifest (MANIFEST.tsv); source-folder README and source-folder licence note describe origin and licence.
   - code/ added: the conversion code with run.sh to reproduce the conversion, and review reports.
   - code/qc/ added: QC results (unit and channel-layout checks).
   - code/processing/ added: one-command fNIRS processing (config.py, fnirs_pipeline.py).
   - CHANGES added.
 
 1.0.0	2026-11-06
-  - Initial release: conversion to BIDS (BIDS-NIRS, SNIRF) of the public data release "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls" (doi:10.5281/zenodo.23689767): 94 participants, 94 recordings. The dataset Name was "Prefrontal fNIRS during head-down-to-knees manoeuvres in migraine patients and controls (Yorgancıgil 2026)".
+  - Initial release: conversion to BIDS (BIDS-NIRS, SNIRF) of the public data release "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls" (doi:10.5281/zenodo.23689767): 94 participants, 94 recordings.

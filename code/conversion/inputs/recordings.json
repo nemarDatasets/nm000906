@@ -1,0 +1,19 @@
+{
+  "recordings": [
+    {
+      "path": "Rawdata_HC.mat",
+      "format": "generic:mat",
+      "size": 233250694
+    },
+    {
+      "path": "Rawdata_MP.mat",
+      "format": "generic:mat",
+      "size": 188236842
+    }
+  ],
+  "exts": {
+    "mat": 2,
+    "m": 1,
+    "xlsx": 1
+  }
+}

@@ -1,11 +1,8 @@
-# Paper/report match of this deposit
+# Protocol comparison with Brain Sciences 16, 927 (2026)
 
-- Paper: Emre Yorgancıgil (first author) (2026). Machine Learning Classification of Migraine Using fNIRS During a Postural Task. Brain Sciences. https://doi.org/10.3390/brainsci16090927
-- Association: confirmed (data statement: Zenodo record of the same group's head-down-to-knees prefrontal fNIRS data (migraine vs controls) / deposit ReferencesAndLinks doi:10.5281/zenod [...]; N: 52 healthy controls + 50 migraine patients / deposit 94 sub-* folders (HC 52, MP 42); task: fast and slow head-down-to-knees manoeuvre / deposit TaskName headdown; device: NIRSport, 8 sources + 8 detectors, 760/850 nm, 7.81 Hz, 22 long + 8 short channels / deposit NIRx NIRSport, ~7.81 Hz, 30 pairs; authors: Yorgancıgil E. et al. (Brain Sciences 2026) / deposit Authors: Yorgancıgil, Emre).
-- Checked against commit c7ee68ac8cb9 of this dataset.
-- Licence of the copy used: CC-BY.
-- Quotes are verbatim from the paper/report; quotes that the privacy screen flags are withheld (source/page kept).
-- Verdicts: agree = same value; fill = stated by the paper/report, missing in the deposit; disagree = different value (the data are kept; see README Known issues).
+The Zenodo MATLAB script cites this paper for its analysis choices. The paper describes 102 participants and the deposited arrays contain 94. The comparison below describes the original conversion at c7ee68ac8cb9. It does not establish participant overlap or ethics coverage. The 30 source and detector indices represent signal columns. The paper describes eight physical sources and eight detectors.
+
+https://doi.org/10.3390/brainsci16090927
 
 | fact | deposit value | paper value | verdict | quote | source/page |
 | --- | --- | --- | --- | --- | --- |

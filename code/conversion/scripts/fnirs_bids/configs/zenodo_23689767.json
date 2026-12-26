@@ -1,188 +1,88 @@
 {
- "reader": "arrays",
- "include_regex": "(^|/)Rawdata_(HC|MP)\\.mat$",
- "expand": {
-  "axes": {
-   "s": 52
+  "reader": "arrays",
+  "include_regex": "(^|/)Rawdata_(HC|MP)\\.mat$",
+  "expand": {
+    "axes": {
+      "s": 52
+    },
+    "axes_by_regex": {
+      "Rawdata_HC\\.mat$": {
+        "s": 52
+      },
+      "Rawdata_MP\\.mat$": {
+        "s": 42
+      }
+    },
+    "entities": {
+      "sub": "{s:02d}"
+    },
+    "label_field": "name"
   },
-  "axes_by_regex": {
-   "Rawdata_HC\\.mat$": {
-    "s": 52
-   },
-   "Rawdata_MP\\.mat$": {
-    "s": 42
-   }
-  },
-  "entities": {
-   "sub": "{s:02d}"
-  },
-  "sub_labels_by_regex": {
-   "Rawdata_HC\\.mat$": {
-    "axis": "s",
-    "labels": [
-     "100",
-     "101",
-     "102",
-     "103",
-     "34",
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40",
-     "41",
-     "42",
-     "43",
-     "44",
-     "45",
-     "46",
-     "47",
-     "48",
-     "49",
-     "50",
-     "51",
-     "52",
-     "53",
-     "54",
-     "55",
-     "56",
-     "57",
-     "58",
-     "59",
-     "60",
-     "61",
-     "62",
-     "63",
-     "64",
-     "65",
-     "66",
-     "85",
-     "86",
-     "87",
-     "88",
-     "89",
-     "90",
-     "91",
-     "92",
-     "93",
-     "94",
-     "95",
-     "96",
-     "97",
-     "98",
-     "99"
+  "group_regex": "Rawdata_(HC|MP)\\.mat$",
+  "subjects_expected": 94,
+  "subjects_evidence": "Rawdata_HC.mat DATA 1x52 struct array (healthy controls) + Rawdata_MP.mat DATA 1x42 (migraine patients); participant code DATA(k).name, 94 distinct codes, none shared between the files (direct inspection of released source files). Paper (Brain Sci 2026;16:927) enrolled 52 HC and 50 MP; the analysis script also loads a third file EkMigrenTilt.mat (additional migraine recordings) that is not in this release",
+  "task": "headdown",
+  "arrays": {
+    "container": "mat",
+    "signals": [
+      {
+        "var": "DATA[{s}].HBO_raw",
+        "kind": "HbO"
+      },
+      {
+        "var": "DATA[{s}].HB_raw",
+        "kind": "HbR"
+      }
+    ],
+    "time_var": "DATA[{s}].t",
+    "unit": "mM",
+    "unit_source": "derived from the data (facts hb_unit): the release does not state the unit",
+    "channels_source": "DATA(k).HBO_raw / HB_raw columns 1..30 = the release's channel numbers (FullHemodynamicAnalysesScript.m: short=[3 7 10 15 20 23 27 30], long = the other 22)",
+    "events": [
+      {
+        "var": "DATA[{s}].STIM",
+        "mode": "boxcar",
+        "column": 0,
+        "name": "fast_headdown"
+      },
+      {
+        "var": "DATA[{s}].STIM",
+        "mode": "boxcar",
+        "column": 1,
+        "name": "slow_headdown"
+      }
     ]
-   },
-   "Rawdata_MP\\.mat$": {
-    "axis": "s",
-    "labels": [
-     "02",
-     "03",
-     "04",
-     "05",
-     "06",
-     "07",
-     "08",
-     "09",
-     "104",
-     "10",
-     "11",
-     "12",
-     "13",
-     "14",
-     "15",
-     "16",
-     "17",
-     "18",
-     "19",
-     "20",
-     "21",
-     "22",
-     "23",
-     "24",
-     "25",
-     "26",
-     "27",
-     "28",
-     "29",
-     "30",
-     "31",
-     "32",
-     "33",
-     "67",
-     "68",
-     "69",
-     "70",
-     "71",
-     "73",
-     "74",
-     "75",
-     "84"
-    ]
-   }
-  }
- },
- "group_regex": "Rawdata_(HC|MP)\\.mat$",
- "subjects_expected": 94,
- "subjects_evidence": "Rawdata_HC.mat DATA 1x52 struct array (healthy controls) + Rawdata_MP.mat DATA 1x42 (migraine patients); participant code DATA(k).name, 94 distinct codes, none shared between the files (direct inspection of released source files). Paper (Brain Sci 2026;16:927) enrolled 52 HC and 50 MP; the analysis script also loads a third file EkMigrenTilt.mat (additional migraine recordings) that is not in this release",
- "task": "headdown",
- "arrays": {
-  "container": "mat",
-  "signals": [
-   {
-    "var": "DATA[{s}].HBO_raw",
-    "kind": "HbO"
-   },
-   {
-    "var": "DATA[{s}].HB_raw",
-    "kind": "HbR"
-   }
+  },
+  "events_note": "Events from DATA(k).STIM (samples x 2, 0/1 at the 7.8125 Hz signal rate): one event per run of 1s, onset = first sample, duration = run length (157 samples = 20.1 s in every recording, the 20 s head-down hold stated by the paper and DUR = 20 in the file). Column 1 = fast head-down (onsets within 3 samples of DATA(k).indf x 4, the decimated fast-tilt indices the analysis script uses as 'fast'), column 2 = slow head-down (within 3 samples of inds x 4); three of each per participant in all 94 recordings (direct inspection of released source files). Paper: 'fast head down with fast return to upright, and slow head down with slow return to upright. A 30 s rest period was applied after each fast and slow session ... repeated three times in random order'.",
+  "not_converted_note": "Converted: HBO_raw and HB_raw (HbO / HbR concentration changes from the modified Beer-Lambert law, Homer2, at the acquisition rate) with t and STIM. Not converted: the derived copies in the same structs (HBOw/HBw wavelet-denoised, HBOx/HBx, HBOxd/HBxd decimated to fsd = 1.953 Hz, HBOf/HBf filtered, td), BAD (30 x 2 channel flags), indf/inds/DUR (decimated event indices), All results.xlsx (analysis results) and FullHemodynamicAnalysesScript.m (analysis code).",
+  "known_gaps": [
+    "The Zenodo record names no paper (no related identifiers) and its title differs from the paper's; the paper Brain Sci 2026;16:927 (same first author, same NIRSport head-down-to-knees protocol, 52 healthy controls as here) was linked by the conversion lane, and the wavelengths and device come from it",
+    "No raw light intensities or optical densities are released: the signals are HbO/HbR concentration changes computed by the authors (Homer2 modified Beer-Lambert law, paper Section 2.3); wavelengths 760/850 nm from the paper fill the probe",
+    "No source/detector pairs or optode positions are released: source and detector indices are the release's channel numbers 1-30. Channels 3, 7, 10, 15, 20, 23, 27 and 30 are the short-separation channels (analysis script variable short), the other 22 are 3 cm long channels (paper)",
+    "The release gives no Hb unit for HBO_raw / HB_raw: mM is derived from the value range (facts hb_unit); the paper reports results in umol/L",
+    "BAD (30 x 2 per participant, 0/1 flags, non-zero in 30 of 52 HC and 28 of 42 MP files) is not documented in the release and not converted; the paper replaces NaN channels by the mean of valid channels after preprocessing, the released *_raw arrays hold no NaN",
+    "The release holds 42 migraine-patient recordings; the paper reports 50 migraine patients. The release does not say whether its recordings are a subset of the paper's cohort (the analysis script also loads a third input, EkMigrenTilt.mat, that is not in this release)",
+    "Participant labels are the release's codes DATA(k).name without the trailing underscore; group (HC / MP) from the file name",
+    "Time vector: DATA(k).t is written as released (steps 0.128046 s, 7.8097 Hz); DATA(k).fs states 7.8125 Hz, so the sidecar SamplingFrequency (7.8097, from t) is 0.04 % below the nominal rate"
   ],
-  "time_var": "DATA[{s}].t",
-  "unit": "mM",
-  "unit_source": "derived from the data (facts hb_unit): the release does not state the unit",
-  "channels_source": "DATA(k).HBO_raw / HB_raw columns 1..30 = the release's channel numbers (FullHemodynamicAnalysesScript.m: short=[3 7 10 15 20 23 27 30], long = the other 22)",
-  "events": [
-   {
-    "var": "DATA[{s}].STIM",
-    "mode": "boxcar",
-    "column": 0,
-    "name": "fast_headdown"
-   },
-   {
-    "var": "DATA[{s}].STIM",
-    "mode": "boxcar",
-    "column": 1,
-    "name": "slow_headdown"
-   }
-  ]
- },
- "events_note": "Events from DATA(k).STIM (samples x 2, 0/1 at the 7.8125 Hz signal rate): one event per run of 1s, onset = first sample, duration = run length (157 samples = 20.1 s in every recording, the 20 s head-down hold stated by the paper and DUR = 20 in the file). Column 1 = fast head-down (onsets within 3 samples of DATA(k).indf x 4, the decimated fast-tilt indices the analysis script uses as 'fast'), column 2 = slow head-down (within 3 samples of inds x 4); three of each per participant in all 94 recordings (direct inspection of released source files). Paper: 'fast head down with fast return to upright, and slow head down with slow return to upright. A 30 s rest period was applied after each fast and slow session ... repeated three times in random order'.",
- "not_converted_note": "Converted: HBO_raw and HB_raw (HbO / HbR concentration changes from the modified Beer-Lambert law, Homer2, at the acquisition rate) with t and STIM. Not converted: the derived copies in the same structs (HBOw/HBw wavelet-denoised, HBOx/HBx, HBOxd/HBxd decimated to fsd = 1.953 Hz, HBOf/HBf filtered, td), BAD (30 x 2 channel flags), indf/inds/DUR (decimated event indices), All results.xlsx (analysis results) and FullHemodynamicAnalysesScript.m (analysis code).",
- "known_gaps": [
-  "The Zenodo record names no paper (no related identifiers) and its title differs from the paper's; the paper Brain Sci 2026;16:927 (same first author, same NIRSport head-down-to-knees protocol, 52 healthy controls as here) was linked by the conversion lane, and the wavelengths and device come from it",
-  "No raw light intensities or optical densities are released: the signals are HbO/HbR concentration changes computed by the authors (Homer2 modified Beer-Lambert law, paper Section 2.3); wavelengths 760/850 nm from the paper fill the probe",
-  "No source/detector pairs or optode positions are released: source and detector indices are the release's channel numbers 1-30. Channels 3, 7, 10, 15, 20, 23, 27 and 30 are the short-separation channels (analysis script variable short), the other 22 are 3 cm long channels (paper)",
-  "The release gives no Hb unit for HBO_raw / HB_raw: mM is derived from the value range (facts hb_unit); the paper reports results in umol/L",
-  "BAD (30 x 2 per participant, 0/1 flags, non-zero in 30 of 52 HC and 28 of 42 MP files) is not documented in the release and not converted; the paper replaces NaN channels by the mean of valid channels after preprocessing, the released *_raw arrays hold no NaN",
-  "The release holds 42 migraine-patient recordings; the paper reports 50 migraine patients. The release does not say whether its recordings are a subset of the paper's cohort (the analysis script also loads a third input, EkMigrenTilt.mat, that is not in this release)",
-  "Participant labels are the release's codes DATA(k).name without the trailing underscore; group (HC / MP) from the file name",
-  "Time vector: DATA(k).t is written as released (steps 0.128046 s, 7.8097 Hz); DATA(k).fs states 7.8125 Hz, so the sidecar SamplingFrequency (7.8097, from t) is 0.04 % below the nominal rate"
- ],
- "participants_note": [
-  "Paper (Brain Sci 2026;16:927, Section 2.1): 52 healthy controls (45 female, 7 male, 31.5 +- 13.3 years) and 50 interictal migraine patients (45 female, 5 male, 34.6 +- 11.5 years); no per-participant table is released. group: HC = Rawdata_HC.mat, MP = Rawdata_MP.mat"
- ],
- "sidecar_meta": {
-  "ManufacturerName": "NIRx",
-  "Model": "NIRSport"
- },
- "license": "CC-BY-4.0",
- "license_evidence": "Zenodo API records/23689767 metadata.license.id 'cc-by-4.0'",
- "known_issues": [
-  "The release holds MBLL concentration changes (HBO_raw / HB_raw), not raw intensities; Hb unit derived from the data (mM)"
- ],
- "paper_doi": "10.3390/brainsci16090927",
- "paper_title": "Machine Learning Classification of Migraine Using fNIRS During a Postural Task",
- "name": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls"
+  "participants_note": [
+    "Paper (Brain Sci 2026;16:927, Section 2.1): 52 healthy controls (45 female, 7 male, 31.5 +- 13.3 years) and 50 interictal migraine patients (45 female, 5 male, 34.6 +- 11.5 years); no per-participant table is released. group: HC = Rawdata_HC.mat, MP = Rawdata_MP.mat"
+  ],
+  "sidecar_meta": {
+    "ManufacturerName": "NIRx",
+    "Model": "NIRSport"
+  },
+  "license": "CC-BY-4.0",
+  "license_evidence": "Zenodo API records/23689767 metadata.license.id 'cc-by-4.0'",
+  "known_issues": [
+    "The release holds MBLL concentration changes (HBO_raw / HB_raw), not raw intensities; Hb unit derived from the data (mM)"
+  ],
+  "paper_doi": "10.3390/brainsci16090927",
+  "paper_title": "Machine Learning Classification of Migraine Using fNIRS During a Postural Task",
+  "name": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
+  "wavelengths": [
+    760.0,
+    850.0
+  ],
+  "wavelengths_evidence": "Related protocol, doi:10.3390/brainsci16090927, Section 2.2"
 }

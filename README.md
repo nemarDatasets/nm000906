@@ -1,0 +1,39 @@
+# Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls
+
+This BIDS derivative contains 94 continuous fNIRS recordings from 94 participants performing a seated head-down-to-knees task. The source tables contain changes in oxygenated and deoxygenated haemoglobin concentration. Raw light intensities and optical densities are unavailable in the deposit.
+
+## Source
+
+Emre Yorgancıgil released the data on Zenodo under CC BY 4.0 (CC-BY-4.0). The version-specific DOI is https://doi.org/10.5281/zenodo.23689767 and the record is https://zenodo.org/records/23689767. The record has no numbered release, so the source version is its publication date, 2026-10-27. The BIDS conversion has its own release history in CHANGES.
+
+## Scope and participants
+
+The two source tables account for all 94 recordings. Rawdata_HC.mat contains 52 healthy controls (HC) and Rawdata_MP.mat contains 42 migraine patients (MP). Each participant has one SNIRF file. The numeric labels come from the public DATA.name field. The group column in participants.tsv indicates the source group.
+
+The converter used HBO_raw, HB_raw, t and STIM. It did not filter, resample or rescale these arrays. The other processed series, decimated event indices and BAD flags were excluded. The four original files remain on Zenodo, including FullHemodynamicAnalysesScript.m and All results.xlsx, which contain analysis code and results outside the scope of this conversion.
+
+## Signals and acquisition
+
+Each run has 60 channels, comprising 30 HbO and 30 HbR series (NIRSCWHBO and NIRSCWHBR). The nominal source rate is 7.8125 Hz. The stored time vectors give 7.80949 to 7.80976 Hz (about 7.81 Hz), totalling 9.289 hours. The mM unit in the SNIRF files and channel tables was inferred from the signal scale during conversion. Confirm the scale before interpreting absolute amplitudes.
+
+The analysis script cites [Machine Learning Classification of Migraine Using fNIRS During a Postural Task](https://doi.org/10.3390/brainsci16090927) for its methods. Device information in the sidecars comes from that protocol. It describes a NIRx NIRSport at 760 and 850 nm with eight sources and eight detectors, forming 22 long and eight short channels. The released tables lack physical optode pairings. The 30 source and 30 detector indices in the conversion identify columns. Positions are NaN in SNIRF and n/a in the optode tables.
+
+## Events
+
+The task label headdown denotes the seated head-down-to-knees manoeuvre. STIM column 1 marks fast_headdown and column 2 marks slow_headdown. Each recording contains three fast and three slow holds, giving 564 events. Onsets are relative to the first sample. Each marked interval spans 157 samples, about 20.1 seconds.
+
+## Ethics and cohort scope
+
+The related [Brain Sciences paper](https://doi.org/10.3390/brainsci16090927) reports 52 controls and 50 migraine patients. Its institutional review board statement reads:
+
+> The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023).
+
+The paper also states “Informed consent was obtained from all subjects involved in the study.”
+
+These statements concern the paper’s cohort. The analysis script loads an additional migraine file, EkMigrenTilt.mat, outside the four-file release. The extent of overlap between the paper’s participants and the 94 deposited recordings is unconfirmed.
+
+## Files and reproducibility
+
+The nirs directory for each participant contains the SNIRF recording, acquisition and coordinate metadata, and channel, optode and event tables. The event dictionary is in task-headdown_events.json. See code/README for the conversion instructions and historical quality checks. The comparison in code/review/protocol/comparison.md explains how the original conversion relates to the published methods.
+
+NeuralReport loaded all 94 recordings. Its quality control summary and HTML report are in derivatives/neuralreport/.

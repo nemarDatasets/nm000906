@@ -4,11 +4,15 @@
     "Units": "s"
   },
   "duration": {
-    "Description": "Duration of the event; n/a when the source marks onsets only",
+    "Description": "Duration of the marked interval in the source STIM array",
     "Units": "s"
   },
   "trial_type": {
-    "Description": "Condition / stimulus name as stored in the source file (SNIRF stim name, Homer CondNames or condition index, NIRx trigger code)"
+    "Description": "Speed of the seated head-down-to-knees manoeuvre",
+    "Levels": {
+      "fast_headdown": "Fast manoeuvre, STIM column 1",
+      "slow_headdown": "Slow manoeuvre, STIM column 2"
+    }
   },
   "value": {
     "Description": "Stimulus amplitude / marker value as stored in the source file"
