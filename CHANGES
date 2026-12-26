@@ -1,3 +1,7 @@
+1.0.23	2026-12-26
+  - Corrected the bundled converter’s default classification for the released haemoglobin signals. Fresh conversions now identify the data as a derivative and cite the dated Zenodo record.
+  - Added the placement notes and event dictionary to the conversion configuration. A fresh conversion reproduced all 94 signal arrays, time vectors, acquisition sidecars and event tables. The deposited recordings are unchanged.
+
 1.0.22	2026-12-26
   - Documented participant label linkage, the index retained in earlier revisions and the unknown acquisition dates and times. Clarified the index history in the entries for 1.0.16 and 1.0.17.
   - Added the seated manoeuvre and hold counts to all 94 NIRS sidecars and the conversion configuration.

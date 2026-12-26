@@ -139,9 +139,11 @@ def description(row, plan, commit, cfg, src_dd=None):
         'GeneratedBy': [{'Name': 'fnirs_bids converter',
                          'Version': commit, 'CodeURL': CONVERTER_URL,
                          'Description': 'Conversion of the public release to BIDS-NIRS'}],
-        'SourceDatasets': [{k: v for k, v in (('DOI', (doi_url(sdoi) or '').replace('https://doi.org/', 'doi:') or None),
+        'SourceDatasets': [{k: v for k, v in (('DOI', (doi_url(sdoi) or '').removeprefix('https://doi.org/') or None),
                                               ('URL', row.get('url') if known(row.get('url')) else None)) if v}],
     }
+    if cfg.get('source_version'):
+        d['SourceDatasets'][0]['Version'] = cfg['source_version']
     if is_derivative(cfg):
         # BIDS: a derivative dataset states how it was generated; the release itself is preprocessed / epoched by the
         # depositor, this conversion only rewrites it
@@ -149,7 +151,7 @@ def description(row, plan, commit, cfg, src_dd=None):
         d['GeneratedBy'].insert(0, {'Name': 'Depositor processing (as released)',
                                     'Description': derivative_text(cfg)})
     if pd:
-        d['HowToAcknowledge'] = f'Please cite the original data release and the associated paper (doi:{pd}).'
+        d['HowToAcknowledge'] = f'Cite the original data release. The related protocol is described at https://doi.org/{pd}.'
     else:
         d['HowToAcknowledge'] = 'Please cite the original data release (see SourceDatasets).'
     return d
@@ -166,7 +168,7 @@ def derivative_text(cfg):
     """Config dataset_type 'derivative' (lane 9 E): dataset_type_note says what the depositor did (with evidence)."""
     base = 'Preprocessed/epoched as released by the depositor: this copy converts the released derivative files, not a raw recording.'
     note = str(cfg.get('dataset_type_note') or '').strip()
-    return base + (' ' + note if note else '')
+    return note or base
 
 
 def coordsystem(rec, row, cfg):
@@ -422,6 +424,21 @@ def readme(row, plan, report, fmt, tasks, cfg, part, meas=None, src_dd=None):
     L = []
     t = dataset_name(row, cfg, src_dd)
     L.append(f'# {t}\n')
+    if plan.get('cid') == 'zenodo:23689767':
+        return (
+            f'# {t}\n\n'
+            f'This BIDS derivative contains {report["n_ok"]} seated head-down-to-knees fNIRS recordings. '
+            f'{derivative_text(cfg)}\n\n'
+            '## Source\n\n'
+            'Emre Yorgancıgil, https://zenodo.org/records/23689767 '
+            f'({cfg["source_version"]}), https://doi.org/10.5281/zenodo.23689767, CC-BY-4.0.\n\n'
+            'Rawdata_HC.mat supplies the healthy control group (HC) and Rawdata_MP.mat the migraine group (MP). '
+            'Numeric participant labels derive from DATA.name and can be linked to the source. '
+            f'{cfg["not_converted_note"]}\n\n'
+            'The headdown task includes fast and slow holds. Each of 30 columns supplies HbO and HbR. '
+            'Units and physical optode locations are unspecified. Instrument details follow the related protocol '
+            'at https://doi.org/10.3390/brainsci16090927, which describes a larger cohort.\n'
+        )
     L.append('NEMAR deposit of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). '
              'It is not for publication by this deposit; please obtain and cite the original release.\n')
     if is_derivative(cfg):

@@ -54,7 +54,7 @@
     ]
   },
   "events_note": "Events from DATA(k).STIM (samples x 2, 0/1 at the 7.8125 Hz signal rate): one event per run of 1s, onset = first sample, duration = run length (157 samples = 20.1 s in every recording, the 20 s head-down hold stated by the paper and DUR = 20 in the file). Column 1 = fast head-down (onsets within 3 samples of DATA(k).indf x 4, the decimated fast-tilt indices the analysis script uses as 'fast'), column 2 = slow head-down (within 3 samples of inds x 4); three of each per participant in all 94 recordings (direct inspection of released source files). Paper: 'fast head down with fast return to upright, and slow head down with slow return to upright. A 30 s rest period was applied after each fast and slow session ... repeated three times in random order'.",
-  "not_converted_note": "Converted: HBO_raw and HB_raw (HbO / HbR concentration changes from the modified Beer-Lambert law, Homer2, at the acquisition rate) with t and STIM. Not converted: the derived copies in the same structs (HBOw/HBw wavelet-denoised, HBOx/HBx, HBOxd/HBxd decimated to fsd = 1.953 Hz, HBOf/HBf filtered, td), BAD (30 x 2 channel flags), indf/inds/DUR (decimated event indices), All results.xlsx (analysis results) and FullHemodynamicAnalysesScript.m (analysis code).",
+  "not_converted_note": "The conversion uses HBO_raw and HB_raw at their original scale, t for sample times and STIM for events. The processed series, BAD flags, decimated event indices, results workbook and MATLAB analysis script remain outside the conversion.",
   "known_gaps": [
     "The Zenodo record names no paper (no related identifiers) and its title differs from the paper's; the paper Brain Sci 2026;16:927 (same first author, same NIRSport head-down-to-knees protocol, 52 healthy controls as here) was linked by the conversion lane, and the wavelengths and device come from it",
     "No raw light intensities or optical densities are released: the signals are HbO/HbR concentration changes computed by the authors (Homer2 modified Beer-Lambert law, paper Section 2.3); wavelengths 760/850 nm from the paper fill the probe",
@@ -86,6 +86,33 @@
   ],
   "wavelengths_evidence": "Related protocol, doi:10.3390/brainsci16090927, Section 2.2",
   "sidecar_extra": {
-    "TaskDescription": "Seated head-down-to-knees manoeuvre with three fast and three slow holds per run. The event intervals mark the holds in the source STIM array."
+    "TaskDescription": "Seated head-down-to-knees manoeuvre with three fast and three slow holds per run. The event intervals mark the holds in the source STIM array.",
+    "NIRSPlacementScheme": "Prefrontal and premotor regions in the related published protocol. Exact optode positions are unavailable.",
+    "SNIRFContainerNotes": "Source and detector indices are signal column numbers. Unknown positions are NaN. Device metadata follow the related protocol (doi:10.3390/brainsci16090927)."
+  },
+  "dataset_type": "derivative",
+  "dataset_type_note": "The released tables contain continuous haemoglobin concentration changes. Raw light intensities and optical densities are unavailable.",
+  "source_version": "2026-10-27",
+  "events_columns_from": {
+    "descriptions": {
+      "onset": {
+        "Description": "Onset of the event relative to the first sample of the SNIRF time vector (SNIRF stim onsets minus time[0])",
+        "Units": "s"
+      },
+      "duration": {
+        "Description": "Duration of the marked interval in the source STIM array",
+        "Units": "s"
+      },
+      "trial_type": {
+        "Description": "Speed of the seated head-down-to-knees manoeuvre",
+        "Levels": {
+          "fast_headdown": "Fast manoeuvre, STIM column 1",
+          "slow_headdown": "Slow manoeuvre, STIM column 2"
+        }
+      },
+      "value": {
+        "Description": "Stimulus amplitude / marker value as stored in the source file"
+      }
+    }
   }
 }
