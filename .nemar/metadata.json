@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "A BIDS derivative of 94 continuous prefrontal fNIRS recordings (52 healthy controls and 42 migraine patients) acquired during a seated head-down-to-knees manoeuvre. The data consist of changes in oxygenated and deoxygenated haemoglobin concentration across 30 channels, with fast and slow head-down events. The dataset supports separating migraine patients from healthy controls using prefrontal deoxyhemoglobin responses.",
-  "methods_description": "Recordings were converted from two MATLAB tables to SNIRF. Each has 60 series (30 HbO and 30 HbR) at about 7.81 Hz. Three fast and three slow head-down holds of about 20 s were marked per participant. According to the related protocol, the device was a NIRx NIRSport with 760 and 850 nm wavelengths, 8 sources and 8 detectors, giving 22 long and 8 short channels.",
+  "description": "This BIDS derivative contains 94 continuous fNIRS recordings from 52 healthy controls and 42 migraine patients performing a seated head-down-to-knees manoeuvre. Each recording has 60 channels (30 HbO and 30 HbR) covering the prefrontal cortex, with fast and slow head-down events. The source tables hold concentration changes of oxygenated and deoxygenated haemoglobin, and the data support classifying migraine patients versus controls.",
+  "methods_description": "Recordings were converted from two MATLAB tables to SNIRF without filtering, resampling or rescaling. The nominal sampling rate is about 7.81 Hz. The protocol cited for the device describes a NIRx NIRSport at 760 and 850 nm with 8 sources and 8 detectors, giving 22 long and 8 short channels. Each participant performed three fast and three slow head-down holds of about 20 s each.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -35,7 +35,14 @@
       "term": "head-down maneuver"
     },
     {
-      "term": "classification"
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -79,5 +86,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "1c3650e1baece202c0c4291cad4ce93fb72ad5e2605fb57e0168431d8ee3166d"
+  "source_hash": "400ab43083e547810cb46e97720e0f751e7b66647cadebfd338730cd0d045453"
 }
