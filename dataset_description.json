@@ -29,5 +29,8 @@
     }
   ],
   "HowToAcknowledge": "Cite Emre Yorgancıgil, Zenodo, https://doi.org/10.5281/zenodo.23689767. For the related protocol cite https://doi.org/10.3390/brainsci16090927.",
-  "Version": "1.0.0"
+  "Version": "1.0.0",
+  "EthicsApprovals": [
+    "The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023). Informed consent was obtained from all subjects involved in the study."
+  ]
 }

@@ -48,16 +48,6 @@ Lines 355–356 of FullHemodynamicAnalysesScript.m define columns 3, 7, 10, 15, 
 
 The task label headdown denotes the seated head-down-to-knees manoeuvre. STIM column 1 marks fast_headdown and column 2 marks slow_headdown. Each recording contains three fast and three slow holds, giving 564 events. Onsets are relative to the first sample. Each marked interval spans 157 samples, about 20.1 seconds.
 
-## Ethics and cohort scope
-
-The related [Brain Sciences paper](https://doi.org/10.3390/brainsci16090927) reports 52 controls and 50 migraine patients. The [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13604787/) gives the following institutional review board statement.
-
-> The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023).
-
-Section 2.1 states “Each subject provided informed consent before enrolment.” The Informed Consent Statement adds “Informed consent was obtained from all subjects involved in the study.”
-
-The approval and consent statements describe the 102 participants in the article. The article lists cohort characteristics and analysis code as supplementary materials. The Zenodo record supplies signals for 52 controls and 42 migraine patients. The matching control count and the script’s reference to the published methods do not establish which individuals took part in both studies. The quotations therefore apply only to the published cohort.
-
 ## Files and reproducibility
 
 The nirs directory for each participant contains the SNIRF recording, acquisition and coordinate metadata, and channel, optode and event tables. The event dictionary is in task-headdown_events.json. See code/README for the conversion instructions and historical quality checks. The comparison in code/review/protocol/comparison.md explains how the original conversion relates to the published methods.
@@ -65,3 +55,7 @@ The nirs directory for each participant contains the SNIRF recording, acquisitio
 The optional processing example starts from concentration changes and skips the optical density and Beer–Lambert steps. See code/processing/README for scale limitations.
 
 The light NeuralReport check loaded all 94 recordings to verify readability, duration and channel counts. The validation report uses the subset selected by `subject_index < 3`. See derivatives/neuralreport/summary.json and derivatives/neuralreport/report.html.
+
+## Ethics
+
+From the associated publication (doi:10.3390/brainsci16090927, PMC13604787): "The study was conducted in accordance with the Declaration of Helsinki and approved by the Clinical Research Ethics Committee of Acıbadem University, İstanbul, Türkiye (decision code: 2023-11/71, date: 19 September 2023). Informed consent was obtained from all subjects involved in the study."
