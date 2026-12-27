@@ -2,6 +2,7 @@
   - Prepared the first release of 94 derivative fNIRS recordings from Zenodo 10.5281/zenodo.23689767. Each recording contains 60 series, including 16 short-separation series.
   - Replaced the licence notice with the SPDX CC-BY-4.0 text and clarified the numeric SNIRF subject label.
   - Listed the channels that hold the same series in 20 recordings in the README (2026-12-27). No recording changed.
+  - Named five quiet HbR channels of sub-24 in the README (2026-12-27).
   - The entries below preserve the original private revision numbers and dates. They describe preparation of this release.
   - Private revision 1.0.26 (2026-12-26). Explained why the 16 short series are included in the 60 recorded channels and how summing sidecar counts double counts them.
   - Private revision 1.0.25 (2026-12-26). Added short_channel flags and ShortChannelCount to all 94 runs. The converter uses the eight short pairs defined in the Zenodo analysis script. Each pair contributes two channel rows. Refreshed NeuralReport and documented its scope.

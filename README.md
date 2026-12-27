@@ -61,6 +61,10 @@ In 20 of the 94 recordings, two to eight channels hold the same series, equal in
 | sub-103 | S9_D9 = S14_D14 = S21_D21 |
 | sub-104 | S3_D3 = S15_D15 = S27_D27 |
 
+### Quiet channels in sub-24
+
+Five HbR channels of `sub-24` are very quiet. Their sample-to-sample changes, compared with the median HbR channel of the recording, are 1.1 % (`S24_D24`), 1.4 % (`S23_D23`), 1.4 % (`S28_D28`), 1.5 % (`S21_D21`) and 1.6 % (`S30_D30`). They still vary slowly, so they are not empty and keep the status `good`.
+
 ### Concentration scale
 
 The release does not specify the physical unit of HBO_raw or HB_raw. Lines 833–834 of FullHemodynamicAnalysesScript.m set hemoScale to 1000 for display and leave hemoUnit empty. The comment gives a possible unit conversion as an example. The related paper reports results in µmol/L, but neither source establishes the storage scale of these arrays. The channel tables therefore use `n/a` for units and the SNIRF measurement lists omit the optional `dataUnit` field. Values retain their original scale. Do not use them for absolute concentration comparisons without confirmation from the source author.
