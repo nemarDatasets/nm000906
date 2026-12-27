@@ -34,6 +34,33 @@ The converter interleaves HbO and HbR for each of the 30 columns. It marks a cha
 
 The source tables also contain a 30 × 2 array named BAD for each participant. At least one entry is nonzero for 30 controls and 28 migraine patients. The release does not define the two columns or how the flags apply to the concentration series. The channel tables omit these flags. Consult the original arrays before choosing channel exclusion criteria.
 
+### Repeated channels
+
+In 20 of the 94 recordings, two to eight channels hold the same series, equal in every sample. This applies to HbO and HbR alike, and 82 series are copies of another one. The reason is not known. These channels keep the status `good`; do not treat them as independent measurements.
+
+| Recording | Channels with the same series (HbO and HbR) |
+|---|---|
+| sub-06 | S27_D27 = S30_D30 |
+| sub-17 | S14_D14 = S19_D19 = S22_D22 = S25_D25 = S26_D26 = S29_D29 |
+| sub-19 | S14_D14 = S22_D22 = S25_D25 |
+| sub-20 | S1_D1 = S2_D2; S3_D3 = S10_D10 = S30_D30 |
+| sub-21 | S7_D7 = S30_D30 |
+| sub-22 | S12_D12 = S18_D18 |
+| sub-24 | S14_D14 = S25_D25 |
+| sub-25 | S7_D7 = S23_D23 |
+| sub-27 | S7_D7 = S30_D30 |
+| sub-33 | S3_D3 = S7_D7 |
+| sub-35 | S7_D7 = S10_D10 |
+| sub-52 | S20_D20 = S30_D30 |
+| sub-60 | S1_D1 = S22_D22; S3_D3 = S15_D15 = S23_D23 = S27_D27 |
+| sub-71 | S7_D7 = S10_D10 |
+| sub-75 | S23_D23 = S27_D27 |
+| sub-87 | S1_D1 = S4_D4 = S5_D5 = S6_D6 = S22_D22 = S25_D25 = S26_D26 = S29_D29; S3_D3 = S7_D7 |
+| sub-90 | S10_D10 = S20_D20 |
+| sub-94 | S19_D19 = S22_D22 = S26_D26 = S29_D29 |
+| sub-103 | S9_D9 = S14_D14 = S21_D21 |
+| sub-104 | S3_D3 = S15_D15 = S27_D27 |
+
 ### Concentration scale
 
 The release does not specify the physical unit of HBO_raw or HB_raw. Lines 833–834 of FullHemodynamicAnalysesScript.m set hemoScale to 1000 for display and leave hemoUnit empty. The comment gives a possible unit conversion as an example. The related paper reports results in µmol/L, but neither source establishes the storage scale of these arrays. The channel tables therefore use `n/a` for units and the SNIRF measurement lists omit the optional `dataUnit` field. Values retain their original scale. Do not use them for absolute concentration comparisons without confirmation from the source author.
