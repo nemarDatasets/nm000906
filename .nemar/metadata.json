@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Single Prefrontal Deoxyhemoglobin Measure During Seated Head-Down-To-Knees Maneuver Can Separate Migraine Patients from Healthy Controls",
-  "description": "A BIDS derivative of 94 continuous prefrontal fNIRS recordings (52 healthy controls and 42 migraine patients) acquired during a seated head-down-to-knees maneuver. The data comprise changes in oxygenated and deoxygenated haemoglobin concentration across 30 channels, including short-separation channels, with fast and slow head-down events. The dataset supports classification of migraine patients versus healthy controls using prefrontal deoxyhemoglobin responses.",
-  "methods_description": "Recordings were converted from two MATLAB tables (HBO_raw, HB_raw, time vectors and STIM) to SNIRF without filtering, resampling or rescaling. The device was a NIRx NIRSport at 760 and 850 nm, sampled at about 7.81 Hz, with 30 channels per chromophore of which 8 are short separation. Each recording has three fast and three slow head-down holds of about 20 s each.",
+  "description": "This BIDS derivative provides 94 continuous prefrontal fNIRS recordings from 52 healthy controls and 42 migraine patients performing a seated head-down-to-knees maneuver. The source tables contain changes in oxygenated and deoxygenated hemoglobin concentration across 60 channels (30 HbO, 30 HbR, including short-separation channels). Each recording contains three fast and three slow head-down events. The data support separating migraine patients from healthy controls using prefrontal deoxyhemoglobin measures.",
+  "methods_description": "Recordings were made with a NIRx NIRSport system at 760 and 850 nm, using eight sources and eight detectors to form 22 long and 8 short-separation channels, sampled at about 7.81 Hz. Participants performed a seated head-down-to-knees task with three fast and three slow holds of about 20 seconds each. The HbO and HbR concentration-change arrays were converted to SNIRF without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -23,24 +23,25 @@
       "term": "fNIRS"
     },
     {
-      "term": "migraine"
+      "term": "Migraine Disorders",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D008881"
     },
     {
-      "term": "prefrontal cortex"
+      "term": "Prefrontal Cortex",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
     },
     {
       "term": "deoxyhemoglobin"
     },
     {
-      "term": "head-down-to-knees maneuver"
+      "term": "head-down postural task"
     },
     {
-      "term": "postural task"
-    },
-    {
-      "term": "Hemoglobins",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
+      "term": "short-separation channels"
     }
   ],
   "related_identifiers": [
@@ -52,7 +53,7 @@
     {
       "identifier": "10.3390/brainsci16090927",
       "identifier_type": "DOI",
-      "relation_type": "References"
+      "relation_type": "IsDescribedBy"
     },
     {
       "identifier": "https://github.com/nemarDatasets/nm000906",
@@ -71,7 +72,7 @@
     "nirs"
   ],
   "sizes": [
-    "425 MB (286 files)"
+    "143 MB (98 files)"
   ],
   "formats": [
     ".html",
@@ -84,5 +85,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "3e6c10b252cf9e1a012fc3739a816c7421b263be7b8bfe594e8039be35bca6a1"
+  "source_hash": "e97ce6777b753d2d734a10e1ee1943b6d0839978f640a7a69ce0aade0c1bf2f2"
 }
