@@ -1,33 +1,33 @@
 1.0.0	2026-12-26
-  - Prepared the first release of 94 derivative fNIRS recordings from Zenodo 10.5281/zenodo.23689767. Each recording contains 60 series, including 16 short-separation series.
-  - Replaced the licence notice with the SPDX CC-BY-4.0 text and clarified the numeric SNIRF subject label.
-  - Listed the channels that hold the same series in 20 recordings in the README (2026-12-27). No recording changed.
-  - Named five quiet HbR channels of sub-24 in the README (2026-12-27).
-  - The entries below preserve the original private revision numbers and dates. They describe preparation of this release.
-  - Private revision 1.0.26 (2026-12-26). Explained why the 16 short series are included in the 60 recorded channels and how summing sidecar counts double counts them.
-  - Private revision 1.0.25 (2026-12-26). Added short_channel flags and ShortChannelCount to all 94 runs. The converter uses the eight short pairs defined in the Zenodo analysis script. Each pair contributes two channel rows. Refreshed NeuralReport and documented its scope.
-  - Private revision 1.0.24 (2026-12-26). Condensed the release history while retaining every dated entry. No data or processing changes.
-  - Private revision 1.0.23 (2026-12-26). Corrected derivative classification, dated Zenodo citation, placement notes and event descriptions in the converter. A fresh run reproduced all 94 signal arrays, time vectors, acquisition sidecars and event tables.
-  - Private revision 1.0.22 (2026-12-26). Documented historical label linkage, unknown acquisition times, duration calculation and protocol consent. Added task descriptions to 94 sidecars, enforced cohort sizes and removed external label lookup. Enrichment now rejects legacy indexes.
-  - Private revision 1.0.21 (2026-12-26). Clarified source files, channel status and omitted BAD flags. Distinguished the 94 deposited recordings from the 102 people in the related paper.
-  - Private revision 1.0.20 (2026-12-26). Documented short channel indices, concentration processing and local converter changes. Linked the related protocol.
-  - Private revision 1.0.19 (2026-12-26). Removed unsupported units from 94 SNIRFs and marked 5,640 channel units n/a. Updated conversion, QC and NeuralReport. Summarised validator output and disabled participant index export.
-  - Private revision 1.0.18 (2026-12-26). Reconciled title, inventory, protocol, rates and events. Restricted approval and consent quotations to the related paper. Read labels at runtime, simplified input and review files and added NeuralReport.
-  - Private revision 1.0.17 (2026-12-26). Removed the source directory and its participant index on 2026-12-25. Earlier commits retain both. Added paper ethics quotations, updated source references, documented group levels and used the Zenodo publication date as the source version.
-  - Private revision 1.0.16 (2026-12-20). Renamed the participant mapping table to a source index, retaining its contents. Aligned the Zenodo title, documented 60 channels per run, replaced the licence text and cleaned paths and contact details.
-  - Private revision 1.0.15 (2026-12-02). Removed the results workbook and download marker. Normalised the Zenodo DOI and corrected the source inventory.
-  - Private revision 1.0.14 (2026-12-01). Removed three QC images and the paper PDF. Retained the citation.
-  - Private revision 1.0.13 (2026-11-30). Reconciled the dated release history with dataset metadata.
-  - Private revision 1.0.12 (2026-11-30). Corrected the index description and source README heading.
-  - Private revision 1.0.11 (2026-11-28). Represented missing optode positions as NaN in SNIRF.
-  - Private revision 1.0.10 (2026-11-28). Updated the title and classified concentration changes as derivative data in the README and dataset metadata.
-  - Private revision 1.0.9 (2026-11-18). Clarified redistribution terms in the source licence note.
-  - Private revision 1.0.8 (2026-11-18). Added the full licence and dataset version.
-  - Private revision 1.0.7 (2026-11-18). Corrected distribution and processing descriptions.
-  - Private revision 1.0.6 (2026-11-17). Documented original files in the source directory.
-  - Private revision 1.0.5 (2026-11-14). Added EthicsApprovals, subsequently removed in 1.0.18.
-  - Private revision 1.0.4 (2026-11-14). Updated the title, converter link and paper citation.
-  - Private revision 1.0.3 (2026-11-13). Edited protocol comparison notes.
-  - Private revision 1.0.2 (2026-11-09). Added protocol comparison, paper files and placement descriptions. Documented differences from the article.
-  - Private revision 1.0.1 (2026-11-06). Added source files, manifest, conversion and processing scripts, review material, QC and release history.
-  - Private revision 1.0.0 (2026-11-06). Initial BIDS-NIRS conversion of 94 recordings from Zenodo 10.5281/zenodo.23689767.
+  - First release of 94 derivative fNIRS recordings from Zenodo 10.5281/zenodo.23689767, 60 series each, 16 of them short-separation series.
+  - Licence text replaced by the SPDX CC-BY-4.0 text; numeric SNIRF subject label explained.
+  - README lists the channels that hold the same series in 20 recordings and names five quiet HbR channels of sub-24 (2026-12-27). No recording changed.
+  - README: one sentence on participant labels shortened; this history shortened (2026-12-28).
+  - The entries below keep the private revision numbers and dates from the preparation of this release.
+  - 1.0.26 (2026-12-26). Explained how the 16 short series count within the 60 channels.
+  - 1.0.25 (2026-12-26). Added short_channel flags and ShortChannelCount to all 94 runs, for the eight short pairs defined in the Zenodo analysis script. Refreshed NeuralReport.
+  - 1.0.24 (2026-12-26). Condensed the history.
+  - 1.0.23 (2026-12-26). Corrected derivative classification, citation date, placement notes and event descriptions in the converter. A fresh run reproduced all 94 signal arrays, time vectors, sidecars and event tables.
+  - 1.0.22 (2026-12-26). Documented unknown acquisition times, duration calculation and consent. Added task descriptions to 94 sidecars.
+  - 1.0.21 (2026-12-26). Clarified source files, channel status and omitted BAD flags; 94 deposited recordings, 102 people in the related paper.
+  - 1.0.20 (2026-12-26). Documented short channel indices and concentration processing. Linked the related protocol.
+  - 1.0.19 (2026-12-26). Removed unsupported units from 94 SNIRFs; 5,640 channel units are n/a.
+  - 1.0.18 (2026-12-26). Reconciled title, inventory, protocol, rates and events. Added NeuralReport.
+  - 1.0.17 (2026-12-26). Source directory removed (2026-12-25). Added ethics quotations and group levels.
+  - 1.0.16 (2026-12-20). Aligned the title, documented 60 channels per run, cleaned paths and contact details.
+  - 1.0.15 (2026-12-02). Removed the results workbook and download marker. Corrected the source inventory.
+  - 1.0.14 (2026-12-01). Removed three QC images and the paper PDF.
+  - 1.0.13 (2026-11-30). Reconciled dates with the dataset metadata.
+  - 1.0.12 (2026-11-30). Corrected descriptions.
+  - 1.0.11 (2026-11-28). Missing optode positions are NaN in SNIRF.
+  - 1.0.10 (2026-11-28). Classified concentration changes as derivative data. Updated the title.
+  - 1.0.9 (2026-11-18). Clarified the licence note.
+  - 1.0.8 (2026-11-18). Added the full licence and dataset version.
+  - 1.0.7 (2026-11-18). Corrected distribution and processing descriptions.
+  - 1.0.6 (2026-11-17). Documented original files.
+  - 1.0.5 (2026-11-14). Added EthicsApprovals, removed in 1.0.18.
+  - 1.0.4 (2026-11-14). Updated the title, converter link and citation.
+  - 1.0.3 (2026-11-13). Edited protocol comparison notes.
+  - 1.0.2 (2026-11-09). Added protocol comparison and placement descriptions.
+  - 1.0.1 (2026-11-06). Added source files, scripts, review material and QC.
+  - 1.0.0 (2026-11-06). Initial BIDS-NIRS conversion of 94 recordings from Zenodo 10.5281/zenodo.23689767.

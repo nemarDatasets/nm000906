@@ -16,7 +16,7 @@ The converter used HBO_raw, HB_raw, t and STIM. It did not filter, resample or r
 
 ### Participant labels and recording times
 
-The numeric labels can be linked to the public MATLAB tables. They are pseudonyms. The current files contain no separate participant index. Earlier Git revisions retain an index pairing source codes with BIDS labels. The SNIRF SubjectID field stores the numeric part of the BIDS label, including any leading zero. MeasurementDate and MeasurementTime are both set to `unknown`.
+The numeric labels can be linked to the public MATLAB tables. They are pseudonyms. The SNIRF SubjectID field stores the numeric part of the BIDS label, including any leading zero. MeasurementDate and MeasurementTime are both set to `unknown`.
 
 ### Reproducing the analyses
 
